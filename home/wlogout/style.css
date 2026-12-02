@@ -1,0 +1,43 @@
+* {
+    background-image: none;
+    box-shadow: none;
+    font-family: "Noto Sans";
+}
+
+/* Fully transparent: wlogout's surface always spans the whole screen, but
+   leaving it transparent (rather than dimming) keeps everything outside the
+   button list looking untouched, like rofi's window. */
+window {
+    background-color: transparent;
+}
+
+button {
+    color: #88a9c9;
+    background-color: #1b222e;
+    border: 1px solid #2e3f52;
+    border-bottom: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 12px 16px;
+    font-size: 14px;
+}
+
+/* Stacked borders with no row spacing make the single-column list read as
+   one continuous rounded card, like rofi's listview, instead of separate
+   boxes. */
+button:first-child {
+    border-radius: 14px 14px 0 0;
+}
+
+button:last-child {
+    border-bottom: 1px solid #2e3f52;
+    border-radius: 0 0 14px 14px;
+}
+
+button:focus,
+button:active,
+button:hover {
+    background-color: rgba(94, 129, 172, 0.25);
+    color: #ecf0f1;
+    outline-style: none;
+}

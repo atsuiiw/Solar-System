@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=Hyprlock
+Description=Minimal SDDM theme matching the hyprlock look
+Author=atsuiiw
+Copyright=(c) 2026 atsuiiw
+License=MIT
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6

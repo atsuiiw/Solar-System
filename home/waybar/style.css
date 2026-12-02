@@ -1,0 +1,188 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Noto Sans", "Noto Color Emoji", sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+}
+
+tooltip {
+    background: #141a24;
+    border: 1px solid #2e3f52;
+    border-radius: 12px;
+    padding: 6px;
+}
+
+tooltip label {
+    color: #88a9c9;
+}
+
+/* Every module floats as its own rounded island, all the same monotone dark blue */
+#workspaces,
+#window,
+#clock,
+#custom-wall,
+#custom-power,
+#custom-mpris,
+#custom-connectivity-toggle,
+#custom-memory,
+#network,
+#bluetooth,
+#battery,
+#backlight,
+#pulseaudio,
+#pulseaudio.microphone,
+#tray {
+    background: rgba(20, 26, 36, 0.85);
+    color: #88a9c9;
+    margin: 6px 4px;
+    padding: 0 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(46, 63, 82, 0.6);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* Workspaces */
+#workspaces {
+    padding: 0 6px;
+    margin-left: 10px;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    margin: 4px 2px;
+    min-width: 18px;
+    color: #45586e;
+    background: transparent;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+#workspaces button.active,
+#workspaces button.focused,
+#workspaces button.urgent {
+    color: #0f1620;
+    background: #5e81ac;
+}
+
+#workspaces button:hover {
+    background: rgba(94, 129, 172, 0.25);
+    color: #88a9c9;
+}
+
+#custom-wall:hover {
+	background: rgba(20, 26, 36, 0.55);
+}
+
+/* Power button: centered glyph, functional red accent on hover */
+#custom-power {
+    padding: 0 14px;
+    font-size: 16px;
+    color: #bf616a;
+    min-width: 20px;
+}
+
+#custom-power:hover {
+    background: rgba(191, 97, 106, 0.5);
+    color: #bf616a;
+}
+
+/* Power menu popup (power_menu.xml) */
+menu {
+	transition-duration: 0.15s;
+    background: #141a24;
+    border: 1px solid #2e3f52;
+    border-radius: 12px;
+    padding: 6px;
+}
+
+menuitem {
+	transition-duration: 0.15s;
+    color: #88a9c9;
+    padding: 6px 16px;
+    border-radius: 8px;
+    min-width: 120px;
+}
+
+menuitem:hover {
+    background: rgba(94, 129, 172, 0.9);
+    color: #ecf0f1;
+}
+
+#delimiter1 {
+    background: #2e3f52;
+    min-height: 1px;
+    margin: 4px 2px;
+}
+
+/* Connectivity drawer toggle (network/bluetooth/audio group) */
+#custom-connectivity-toggle {
+    padding: 0 10px;
+    min-width: 14px;
+}
+
+#custom-connectivity-toggle:hover {
+    background: rgba(94, 129, 172, 0.25);
+}
+
+#group-connectivity > widget > #network,
+#group-connectivity > widget > #bluetooth,
+#group-connectivity > widget > #pulseaudio,
+#group-connectivity > widget > #pulseaudio.microphone {
+    margin-left: 2px;
+}
+
+/* Media player: green while actively playing, dim while paused */
+#custom-mpris.playing {
+    color: #a3be8c;
+}
+
+#custom-mpris.paused {
+    color: #6b7d91;
+}
+
+#custom-mpris:hover {
+    background: rgba(94, 129, 172, 0.25);
+}
+
+/* Center window title floats free, no pill */
+#window {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    color: #5e81ac;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+#clock {
+    margin-left: 10px;
+}
+
+/* Critical/warning states are functional alerts, not decoration -
+   kept as the one deliberate exception to the monotone palette */
+#custom-memory.critical,
+#battery.critical {
+    color: #bf616a;
+    background: rgba(191, 97, 106, 0.15);
+}
+
+#custom-memory.warning,
+#battery.warning {
+    color: #ab8a5e;
+}
+
+#tray {
+    margin-right: 10px;
+}
+
+#tray menu {
+    background: #141a24;
+    border-radius: 10px;
+}

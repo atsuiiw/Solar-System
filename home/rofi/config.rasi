@@ -1,0 +1,73 @@
+configuration {
+    modi:                "drun,run";
+    show-icons:           false;
+    display-drun:         "Apps";
+    display-run:          "Run";
+    drun-display-format:  "{name}";
+    hide-scrollbar:       true;
+    sidebar-mode:         false;
+}
+
+* {
+    bg:       #141a24e6;
+    bg-alt:   #1b222eff;
+    border:   #2e3f52ff;
+    fg:       #88a9c9ff;
+    fg-alt:   #ecf0f1ff;
+    selected: #5e81ac40;
+
+    background-color: transparent;
+    text-color:        @fg;
+    font:               "Noto Sans 11";
+}
+
+window {
+    background-color: @bg;
+    border:           1px;
+    border-color:     @border;
+    border-radius:    14px;
+    width:            480px;
+    padding:          4px;
+    location:         center;
+}
+
+mainbox {
+    children: [ "inputbar", "listview" ];
+    spacing:  10px;
+    padding:  10px;
+}
+
+inputbar {
+    children:          [ "entry" ];
+    background-color:  @bg-alt;
+    border-radius:      10px;
+    padding:            10px 14px;
+}
+
+entry {
+    placeholder:       "Search...";
+    placeholder-color: @fg;
+    text-color:        @fg-alt;
+}
+
+listview {
+    lines:        8;
+    spacing:      2px;
+    scrollbar:    false;
+    fixed-height: false;
+}
+
+element {
+    padding:       8px 14px;
+    border-radius: 10px;
+    text-color:    @fg;
+}
+
+element selected {
+    background-color: @selected;
+    text-color:        @fg-alt;
+}
+
+element-text {
+    vertical-align: 0.5;
+}
