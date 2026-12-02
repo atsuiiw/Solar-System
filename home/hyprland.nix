@@ -18,6 +18,7 @@
   home.packages = with pkgs; [
     hyprlauncher
     hyprsunset
+    imagemagick # hyprlock music card: converts album art to PNG
   ];
 
   # Terminal. Home Manager generates kitty.conf, so add ours to it.
@@ -102,6 +103,10 @@
   xdg.configFile = {
     "hypr/hyprpaper.conf".source = ./hypr/hyprpaper.conf;
     "hypr/hyprlock.conf".source = ./hypr/hyprlock.conf;
+    "hyprlock/scripts" = {
+      source = ./hyprlock/scripts; # used by hypr/hyprlock.conf
+      recursive = true;
+    };
     "hypr/hypridle.conf".source = ./hypr/hypridle.conf;
     "kitty/current-theme.conf".source = ./kitty/current-theme.conf;
     "rofi/config.rasi".source = ./rofi/config.rasi;

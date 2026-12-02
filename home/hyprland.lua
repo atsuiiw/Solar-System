@@ -240,7 +240,7 @@ hl.config({
         kb_layout  = "us,th",
         kb_variant = "",
         kb_model   = "",
-        kb_options = "grp:alt_shift_toggle",
+        kb_options = "grp:alt_space_toggle",
         kb_rules   = "",
 
         follow_mouse = 1,
@@ -287,13 +287,17 @@ hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("pgrep -x rofi >/dev/null && pkill -x rofi || rofi -show drun"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof hyprlock >/dev/null || hyprlock"), { locked = true })
 
+-- Notification Center
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
+
+
 -- Toggle a warm night-mode color temperature via hyprsunset
 -- (hyprsunset has no separate client/daemon split: every invocation IS the
 -- CTM manager, so toggling means killing it to turn off, not resetting it)
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd([[sh -c 'pgrep -x hyprsunset >/dev/null && pkill -x hyprsunset || hyprsunset -t 4000']]))
 
 -- Screenshot (region select, opens swappy for annotation) and clipboard history
-hl.bind("PRINT", hl.dsp.exec_cmd([[sh -c 'grim -g "$(slurp)" - | swappy -f -']]))
+hl.bind(mainMod .. " + K", hl.dsp.exec_cmd([[sh -c 'grim -g "$(slurp)" - | swappy -f -']]))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd([[sh -c 'cliphist list | rofi -dmenu | cliphist decode | wl-copy']]))
 
 -- Move focus with mainMod + arrow keys
