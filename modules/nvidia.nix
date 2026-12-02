@@ -11,6 +11,9 @@
   hardware.nvidia = {
     modesetting.enable = true; # needed for Wayland
     open = true; # open kernel modules; the rest of the driver is unfree
-    branch = "stable";
+    # 620.73.04 (stable/production/latest) crashes its shader compiler
+    # (libnvidia-gpucomp, illegal instruction) when Cyberpunk 2077 compiles
+    # shaders. Pinned to the 580 LTS branch until a fixed 620.x lands.
+    branch = "legacy_580";
   };
 }

@@ -62,21 +62,23 @@
   services.printing.enable = true;
   services.fstrim.enable = true; # SSD upkeep
 
+  # Steam via the NixOS module (installs steam-hardware udev rules so Steam Input can identify controllers)
+  programs.steam.enable = true;
+
   # Packages available to every user
   environment.systemPackages = with pkgs; [
     git
-    steam
     vim
     neovim
     wget
     htop
+    swaynotificationcenter
     gcc
     yazi
     imv
     spotify
     vlc
     zed-editor
-    librewolf 
     kitty
     rofi
     protonplus
