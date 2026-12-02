@@ -81,6 +81,7 @@
     rofi
     protonplus
     claude-code
+    usbutils
   ];
 
   # Keeps defaults compatible with existing data. This is not the installed
