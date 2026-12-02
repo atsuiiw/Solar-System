@@ -125,7 +125,7 @@
         label = "lock";
         text = "Lock";
         keybind = "l";
-        action = "pidof hyprlock >/dev/null || hyprlock";
+        action = "~/.config/hyprlock/scripts/lock.sh";
       }
       {
         label = "logout";

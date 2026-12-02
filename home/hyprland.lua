@@ -57,6 +57,7 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd(terminal)
   -- waybar, swaync and hyprpaper are started by systemd (see home/hyprland.nix)
   hl.exec_cmd("hypridle")
+  hl.exec_cmd("~/.config/hyprlock/scripts/background.sh") -- pre-build the lock screen background
   hl.exec_cmd("systemctl --user start hyprpolkitagent")
   hl.exec_cmd([[wl-paste --watch cliphist store]])
 end)
@@ -285,7 +286,7 @@ hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("pgrep -x rofi >/dev/null && pkill -x rofi || rofi -show drun"))
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof hyprlock >/dev/null || hyprlock"), { locked = true })
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("~/.config/hyprlock/scripts/lock.sh"), { locked = true })
 
 -- Notification Center
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
