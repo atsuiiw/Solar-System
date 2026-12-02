@@ -19,7 +19,8 @@
         "group/connectivity",
         "custom/memory",
         "custom/mpris",
-        "battery"
+        "battery",
+        "custom/notification"
     ],
 
     "hyprland/workspaces": {
@@ -55,6 +56,27 @@
     	}
     },
     
+    // Notification bell (swaync). Click: open panel. Right-click: do not disturb.
+    "custom/notification": {
+        "tooltip": false,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "<span foreground='#bf616a'><sup></sup></span>",
+            "none": "",
+            "dnd-notification": "<span foreground='#bf616a'><sup></sup></span>",
+            "dnd-none": "",
+            "inhibited-notification": "<span foreground='#bf616a'><sup></sup></span>",
+            "inhibited-none": "",
+            "dnd-inhibited-notification": "<span foreground='#bf616a'><sup></sup></span>",
+            "dnd-inhibited-none": ""
+        },
+        "return-type": "json",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    },
+
     "custom/wall": {
         "format": "⊳",
         "tooltip-format": "Click for next wallpaper",

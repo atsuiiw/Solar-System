@@ -1,0 +1,142 @@
+[0;1;32m●[0m venus
+    State: [0;1;32mrunning[0m
+    Units: 456 loaded (incl. loaded aliases)
+     Jobs: 0 queued
+   Failed: 0 units
+    Since: Wed 2026-12-02 14:36:01 +07; 24min ago
+  systemd: 262.2
+   CGroup: /
+           ├─init.scope
+           │ └─[0;38:5:245m1 /run/current-system/systemd/lib/systemd/systemd --switched-root --system --deserialize=47[0m
+           ├─system.slice
+           │ ├─NetworkManager.service
+           │ │ └─[0;38:5:245m859 /nix/store/lpjc5vkw1gmi21b0lvqfg1bid4hxmyqi-networkmanager-1.58.1/sbin/NetworkManager --no-daemon[0m
+           │ ├─accounts-daemon.service
+           │ │ └─[0;38:5:245m21099 /nix/store/0nn04py8qy36bx63prdk4bjrks3m84l5-accountsservice-26.27.3/libexec/accounts-daemon[0m
+           │ ├─acpid.service
+           │ │ └─[0;38:5:245m694 /nix/store/ljl06m622ml6gcn6b6hrsj7xqmfvs9s4-acpid-2.0.34/bin/acpid --foreground --netlink --confdir /nix/store/y1q7smzadg930cpxz7if4s7qcxl1zgyx-acpi-events[0m
+           │ ├─bluetooth.service
+           │ │ └─[0;38:5:245m1202 /nix/store/px744qb7hdr3fijdxi199093z0igcqsm-bluez-5.87/libexec/bluetooth/bluetoothd -f /etc/bluetooth/main.conf[0m
+           │ ├─dbus-broker.service
+           │ │ ├─[0;38:5:245m632 /nix/store/j2z1glsqq0nb19hqlf50j36b3ndzq1zj-dbus-broker-37/bin/dbus-broker-launch --scope system --audit[0m
+           │ │ └─[0;38:5:245m692 dbus-broker --log 11 --controller 10 --machine-id 996fb2b8379e4fd7ad33e4deedf70cec --max-bytes 536870912 --max-fds 4096 --max-matches 131072 --audit[0m
+           │ ├─display-manager.service
+           │ │ └─[0;38:5:245m1045 /nix/store/iw5zhz293c8pzq9d3biimv468pv6s8rm-sddm-unwrapped-0.21.0/bin/sddm[0m
+           │ ├─fwupd.service
+           │ │ └─[0;38:5:245m14896 /nix/store/pf42znmqxz9hknyx1scygapc0vggl622-fwupd-2.1.10/libexec/fwupd/fwupd[0m
+           │ ├─nix-daemon.service
+           │ │ └─[0;38:5:245m954 nix-daemon --daemon[0m
+           │ ├─nscd.service
+           │ │ └─[0;38:5:245m1702 /nix/store/7j9cvbrbky5k1s4nkc39fp6vd7aysp22-nsncd-1.5.3/bin/nsncd[0m
+           │ ├─polkit.service
+           │ │ └─[0;38:5:245m21189 /nix/store/ylgd6gwn87ff2ixyi7ffsb5vkaciqsgs-polkit-128/lib/polkit-1/polkitd --no-debug --log-level=notice[0m
+           │ ├─power-profiles-daemon.service
+           │ │ └─[0;38:5:245m1533 /nix/store/5s5dc0ydqzdhk0r28a1hq4hdp3wnkkpc-power-profiles-daemon-0.30/libexec/power-profiles-daemon[0m
+           │ ├─rtkit-daemon.service
+           │ │ └─[0;38:5:245m1217 /nix/store/zvdwqm9ixf0i4s1wbvkwwaiwm1rm55xw-rtkit-0.14/libexec/rtkit-daemon[0m
+           │ ├─systemd-journald.service
+           │ │ └─[0;38:5:245m362 /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/lib/systemd/systemd-journald[0m
+           │ ├─systemd-logind.service
+           │ │ └─[0;38:5:245m752 /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/lib/systemd/systemd-logind[0m
+           │ ├─systemd-oomd.service
+           │ │ └─[0;38:5:245m471 /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/lib/systemd/systemd-oomd[0m
+           │ ├─systemd-timesyncd.service
+           │ │ └─[0;38:5:245m379 /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/lib/systemd/systemd-timesyncd[0m
+           │ ├─systemd-udevd.service
+           │ │ └─udev
+           │ │   └─[0;38:5:245m396 /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2/lib/systemd/systemd-udevd[0m
+           │ ├─udisks2.service
+           │ │ └─[0;38:5:245m14905 /nix/store/0z2bnmmdvq2x9pvgrjvis4kg5az8qwxc-udisks-2.11.2/libexec/udisks2/udisksd[0m
+           │ ├─upower.service
+           │ │ └─[0;38:5:245m1400 /nix/store/as5hzcms2ghyhy61y61z7nihsk44drni-upower-1.91.5/libexec/upowerd[0m
+           │ └─wpa_supplicant.service
+           │   └─[0;38:5:245m1210 wpa_supplicant -s -u -Dnl80211,wext -c /etc/wpa_supplicant/imperative.conf[0m
+           └─user.slice
+             └─user-1000.slice
+               ├─session-2.scope
+               │ ├─[0;38:5:245m 1270 /nix/store/iw5zhz293c8pzq9d3biimv468pv6s8rm-sddm-unwrapped-0.21.0/libexec/sddm-helper --socket /tmp/sddm-auth-cb17667f-ea1b-41cc-a2d9-4eb3d6ab33a0 --id 1 --start /nix/store/j2j38jr3bp81qw3l8vj607rczflghdqx-hyprland-0.57.2/bin/start-hyprland --user atsuiiw[0m
+               │ ├─[0;38:5:245m 1304 /nix/store/2yjbfbzd6jpzsdmnslsk346zav6k0idq-kwallet-6.32.0/bin/ksecretd --pam-login 13 14[0m
+               │ ├─[0;38:5:245m 1305 /nix/store/j2j38jr3bp81qw3l8vj607rczflghdqx-hyprland-0.57.2/bin/start-hyprland[0m
+               │ ├─[0;38:5:245m 1353 Hyprland --watchdog-fd 4[0m
+               │ ├─[0;38:5:245m 1385 hypridle[0m
+               │ ├─[0;38:5:245m 1388 wl-paste --watch cliphist store[0m
+               │ ├─[0;38:5:245m 1412 Xwayland :0 -rootless -core -listenfd 72 -listenfd 73 -displayfd 124 -wm 121[0m
+               │ ├─[0;38:5:245m 6611 /nix/store/xdp96l0ihx2r842n94c1bvfiz1y67rki-spotify-1.2.95.453.g0eeebbed/share/spotify/.spotify-wrapped --monitor-self-annotation=ptype=crashpad-handler --type=crashpad-handler --max-uploads=5 --max-db-size=20 --max-db-age=5 --database=/home/atsuiiw/.cache/spotify --url=https://crashdump.spotify.com:443/ "--annotation=lsb-release=NixOS 26.11 (Zokor)" --annotation=platform=linux64 --annotation=product=spotify --annotation=version=1.2.95.453 --initial-client-fd=6 --shared-client-connection[0m
+               │ ├─[0;38:5:245m 6615 "/nix/store/xdp96l0ihx2r842n94c1bvfiz1y67rki-spotify-1.2.95.453.g0eeebbed/share/spotify/.spotify-wrapped --type=zygote --no-zygote-sandbox --no-sandbox --crashpad-handler-pid=6611 --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/atsuiiw/.cache/spotify --log-severity=disable --user-agent-product=Chrome/146.0.7680.179 Spotify/1.2.95.453"[0m
+               │ ├─[0;38:5:245m 6616 "/nix/store/xdp96l0ihx2r842n94c1bvfiz1y67rki-spotify-1.2.95.453.g0eeebbed/share/spotify/.spotify-wrapped --type=zygote --no-sandbox --crashpad-handler-pid=6611 --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/atsuiiw/.cache/spotify --log-severity=disable --user-agent-product=Chrome/146.0.7680.179 Spotify/1.2.95.453"[0m
+               │ ├─[0;38:5:245m 6635 "/nix/store/xdp96l0ihx2r842n94c1bvfiz1y67rki-spotify-1.2.95.453.g0eeebbed/share/spotify/.spotify-wrapped --type=gpu-process --no-sandbox --ozone-platform=x11 --crashpad-handler-pid=6611 --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/atsuiiw/.cache/spotify --log-severity=disable --user-agent-product=Chrome/146.0.7680.179 Spotify/1.2.95.453 --gpu-preferences=UAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAAAQAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAYAAAAAAAAABgAAAAAAAAAAQAAAAAAAAAIAAAAAAAAAAgAAAAAAAAA --shared-files --metrics-shmem-handle=4,i,15724612107708017654,12720828093796296824,262144 --field-trial-handle=3,i,8452391373104615652,7709267524746368305,262144 --disable-features=AutofillActorMode,BackForwardCache,EyeDropper,FullscreenBubbleShowOrigin,GlicActorUi,LensOverlay,PartitionAllocDanglingPtr,PartitionAllocUnretainedDanglingPtr,StorageNotificationService --variations-seed-version --pseudonymization-salt-handle=7,i,8610686680895072203,17543943717536747931,4 --trace-process-track-uuid=3190708988185955192"[0m
+               │ ├─[0;38:5:245m 6639 "/nix/store/xdp96l0ihx2r842n94c1bvfiz1y67rki-spotify-1.2.95.453.g0eeebbed/share/spotify/.spotify-wrapped --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-sandbox --crashpad-handler-pid=6611 --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/atsuiiw/.cache/spotify --log-severity=disable --user-agent-product=Chrome/146.0.7680.179 Spotify/1.2.95.453 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,2559268234525612240,2863082066755309842,524288 --field-trial-handle=3,i,8452391373104615652,7709267524746368305,262144 --disable-features=AutofillActorMode,BackForwardCache,EyeDropper,FullscreenBubbleShowOrigin,GlicActorUi,LensOverlay,PartitionAllocDanglingPtr,PartitionAllocUnretainedDanglingPtr,StorageNotificationService --variations-seed-version --pseudonymization-salt-handle=7,i,8610686680895072203,17543943717536747931,4 --trace-process-track-uuid=3190708989122997041"[0m
+               │ ├─[0;38:5:245m 6641 "/nix/store/xdp96l0ihx2r842n94c1bvfiz1y67rki-spotify-1.2.95.453.g0eeebbed/share/spotify/.spotify-wrapped --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=utility --no-sandbox --crashpad-handler-pid=6611 --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/atsuiiw/.cache/spotify --log-severity=disable --user-agent-product=Chrome/146.0.7680.179 Spotify/1.2.95.453 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,13727634850197800841,14151889118431312704,524288 --field-trial-handle=3,i,8452391373104615652,7709267524746368305,262144 --disable-features=AutofillActorMode,BackForwardCache,EyeDropper,FullscreenBubbleShowOrigin,GlicActorUi,LensOverlay,PartitionAllocDanglingPtr,PartitionAllocUnretainedDanglingPtr,StorageNotificationService --variations-seed-version --pseudonymization-salt-handle=7,i,8610686680895072203,17543943717536747931,4 --trace-process-track-uuid=3190708990060038890"[0m
+               │ ├─[0;38:5:245m 6711 "/nix/store/xdp96l0ihx2r842n94c1bvfiz1y67rki-spotify-1.2.95.453.g0eeebbed/share/spotify/.spotify-wrapped --type=renderer --crashpad-handler-pid=6611 --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/atsuiiw/.cache/spotify --log-severity=disable --user-agent-product=Chrome/146.0.7680.179 Spotify/1.2.95.453 --no-sandbox --autoplay-policy=no-user-gesture-required --ozone-platform=x11 --enable-blink-features=DocumentPictureInPictureCefOptions --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --time-ticks-at-unix-epoch=-1796196959839195 --launch-time-ticks=458848702 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,9887019942091800695,1836627649793726455,2097152 --field-trial-handle=3,i,8452391373104615652,7709267524746368305,262144 --disable-features=AutofillActorMode,BackForwardCache,EyeDropper,FullscreenBubbleShowOrigin,GlicActorUi,LensOverlay,PartitionAllocDanglingPtr,PartitionAllocUnretainedDanglingPtr,StorageNotificationService --variations-seed-version --pseudonymization-salt-handle=7,i,8610686680895072203,17543943717536747931,4 --trace-process-track-uuid=3190708991934122588"[0m
+               │ ├─[0;38:5:245m 6746 "/nix/store/xdp96l0ihx2r842n94c1bvfiz1y67rki-spotify-1.2.95.453.g0eeebbed/share/spotify/.spotify-wrapped --type=utility --utility-sub-type=media.mojom.CdmServiceBroker --lang=en-US --service-sandbox-type=cdm --no-sandbox --crashpad-handler-pid=6611 --enable-crash-reporter=, --change-stack-guard-on-fork=enable --user-data-dir=/home/atsuiiw/.cache/spotify --log-severity=disable --user-agent-product=Chrome/146.0.7680.179 Spotify/1.2.95.453 --shared-files=v8_context_snapshot_data:100 --metrics-shmem-handle=4,i,4411329489873335150,2441279371224215496,524288 --field-trial-handle=3,i,8452391373104615652,7709267524746368305,262144 --disable-features=AutofillActorMode,BackForwardCache,EyeDropper,FullscreenBubbleShowOrigin,GlicActorUi,LensOverlay,PartitionAllocDanglingPtr,PartitionAllocUnretainedDanglingPtr,StorageNotificationService --variations-seed-version --pseudonymization-salt-handle=7,i,8610686680895072203,17543943717536747931,4 --trace-process-track-uuid=3190708992871164437"[0m
+               │ ├─[0;38:5:245m15108 /etc/profiles/per-user/atsuiiw/bin/firefox --name firefox[0m
+               │ ├─[0;38:5:245m15115 /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/crashhelper 15108 9 /tmp/ 11 20261118180411[0m
+               │ ├─[0;38:5:245m15190 /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/firefox -contentproc -ipcHandle 0 -signalPipe 1 -initialChannelId {68931533-836f-479e-ae56-dc0477ce7d45} -parentPid 15108 -greomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/omni.ja -appomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser/omni.ja -appDir /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser 1 forkserver[0m
+               │ ├─[0;38:5:245m15215 "/nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:34794 -prefMapHandle 1:304302 -jsInitHandle 2:161360 -parentBuildID 20261118180411 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {b746cce6-8a77-45cb-a918-44dee5ccb4e3} -parentPid 15108 -crashHelperPid 15115 -crashHelper 6 -crashReporter 7 -greomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/omni.ja -appomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser/omni.ja -appDir /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser 2 tab"[0m
+               │ ├─[0;38:5:245m15224 "/nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/firefox -contentproc -parentBuildID 20261118180411 -prefsHandle 0:34794 -prefMapHandle 1:304302 -sandboxReporter 2 -chrootClient 3 -ipcHandle 4 -initialChannelId {26f49932-adb9-40fc-9296-c17a891ab6c0} -parentPid 15108 -crashHelperPid 15115 -crashHelper 5 -crashReporter 6 -appDir /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser 3 rdd"[0m
+               │ ├─[0;38:5:245m15278 "/nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:34971 -prefMapHandle 1:304302 -jsInitHandle 2:161360 -parentBuildID 20261118180411 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {eb75093f-cc1b-4966-90c8-1a7e6dbeaf49} -parentPid 15108 -crashHelperPid 15115 -crashHelper 6 -crashReporter 7 -greomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/omni.ja -appomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser/omni.ja -appDir /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser 4 tab"[0m
+               │ ├─[0;38:5:245m15341 "/nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/firefox -contentproc -parentBuildID 20261118180411 -sandboxingKind 0 -prefsHandle 0:53400 -prefMapHandle 1:304302 -sandboxReporter 2 -chrootClient 3 -ipcHandle 4 -initialChannelId {85c0eaa7-4a79-4679-a691-8b3d06c98594} -parentPid 15108 -crashHelperPid 15115 -crashHelper 5 -crashReporter 6 -appDir /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser 5 utility"[0m
+               │ ├─[0;38:5:245m15727 "/nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:51656 -prefMapHandle 1:304302 -jsInitHandle 2:161360 -parentBuildID 20261118180411 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {dd8f7f66-4332-4f57-a6ad-e81bc754407b} -parentPid 15108 -crashHelperPid 15115 -crashHelper 6 -crashReporter 7 -greomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/omni.ja -appomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser/omni.ja -appDir /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser 9 tab"[0m
+               │ ├─[0;38:5:245m16012 "/nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:51950 -prefMapHandle 1:304302 -jsInitHandle 2:161360 -parentBuildID 20261118180411 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {d067fe6c-837d-4e4b-811b-9ed17d639bba} -parentPid 15108 -crashHelperPid 15115 -crashHelper 6 -crashReporter 7 -greomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/omni.ja -appomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser/omni.ja -appDir /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser 11 tab"[0m
+               │ ├─[0;38:5:245m17412 "/nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:51950 -prefMapHandle 1:304302 -jsInitHandle 2:161360 -parentBuildID 20261118180411 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {3f57693b-2fc7-4577-a24e-2ccb9945952c} -parentPid 15108 -crashHelperPid 15115 -crashHelper 6 -crashReporter 7 -greomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/omni.ja -appomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser/omni.ja -appDir /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser 15 tab"[0m
+               │ ├─[0;38:5:245m17583 "/nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:51950 -prefMapHandle 1:304302 -jsInitHandle 2:161360 -parentBuildID 20261118180411 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {7e343169-97c9-4fe8-a14e-4ea28813c084} -parentPid 15108 -crashHelperPid 15115 -crashHelper 6 -crashReporter 7 -greomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/omni.ja -appomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser/omni.ja -appDir /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser 16 tab"[0m
+               │ ├─[0;38:5:245m17827 "/nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:51950 -prefMapHandle 1:304302 -jsInitHandle 2:161360 -parentBuildID 20261118180411 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {e89c10c1-98a8-4d47-abc2-c75df16a4c04} -parentPid 15108 -crashHelperPid 15115 -crashHelper 6 -crashReporter 7 -greomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/omni.ja -appomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser/omni.ja -appDir /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser 17 tab"[0m
+               │ ├─[0;38:5:245m17970 kitty[0m
+               │ ├─[0;38:5:245m17973 /nix/store/qrwd19dnm0yyyl0x0bk0xrzh8y5kw4rl-kitty-0.51.1/bin/kitten __atexit__[0m
+               │ ├─[0;38:5:245m17984 /nix/store/qrwd19dnm0yyyl0x0bk0xrzh8y5kw4rl-kitty-0.51.1/bin/kitten __watch_conf__ 17970 100 /etc/xdg/kitty/kitty.conf /home/atsuiiw/.config/kitty/kitty.conf[0m
+               │ ├─[0;38:5:245m18323 "/nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:51950 -prefMapHandle 1:304302 -jsInitHandle 2:161360 -parentBuildID 20261118180411 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {9f7937a0-c82f-4f2f-838c-57be764ce9c4} -parentPid 15108 -crashHelperPid 15115 -crashHelper 6 -crashReporter 7 -greomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/omni.ja -appomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser/omni.ja -appDir /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser 19 tab"[0m
+               │ ├─[0;38:5:245m18581 "/nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:51950 -prefMapHandle 1:304302 -jsInitHandle 2:161360 -parentBuildID 20261118180411 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {070221ab-33b2-4fda-a35c-4f676f3deb73} -parentPid 15108 -crashHelperPid 15115 -crashHelper 6 -crashReporter 7 -greomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/omni.ja -appomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser/omni.ja -appDir /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser 20 tab"[0m
+               │ ├─[0;38:5:245m18710 "/nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:51950 -prefMapHandle 1:304302 -jsInitHandle 2:161360 -parentBuildID 20261118180411 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {cc4276c1-04da-4192-b44c-e9efa76be041} -parentPid 15108 -crashHelperPid 15115 -crashHelper 6 -crashReporter 7 -greomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/omni.ja -appomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser/omni.ja -appDir /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser 21 tab"[0m
+               │ └─[0;38:5:245m18753 "/nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/firefox -contentproc -isForBrowser -prefsHandle 0:51950 -prefMapHandle 1:304302 -jsInitHandle 2:161360 -parentBuildID 20261118180411 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {6e6bbb72-10ca-45e4-b51e-824fe41352a2} -parentPid 15108 -crashHelperPid 15115 -crashHelper 6 -crashReporter 7 -greomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/omni.ja -appomni /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser/omni.ja -appDir /nix/store/sg0rkqcfd46y2v5gmzf8l5srj645wpvy-firefox-161.0/lib/firefox/browser 22 tab"[0m
+               └─user@1000.service
+                 ├─app.slice
+                 │ ├─app-dbus\x2d:1.10\x2dorg.a11y.atspi.Registry.slice
+                 │ │ └─dbus-:1.10-org.a11y.atspi.Registry@0.service
+                 │ │   └─[0;38:5:245m1480 /nix/store/jaymx8pwijfnms99ny7qaglbr3grjhnz-at-spi2-core-2.62.1/libexec/at-spi2-registryd --use-gnome-session[0m
+                 │ ├─app-org.chromium.Chromium-6606.scope
+                 │ │ └─[0;38:5:245m6606 /nix/store/xdp96l0ihx2r842n94c1bvfiz1y67rki-spotify-1.2.95.453.g0eeebbed/share/spotify/.spotify-wrapped[0m
+                 │ ├─geoclue-agent.service
+                 │ │ └─[0;38:5:245m1289 /nix/store/75wfn7zwmrwq3slmvxlnjraf93r3ph9n-geoclue-2.8.2/libexec/geoclue-2.0/demos/agent[0m
+                 │ ├─hyprpaper.service
+                 │ │ └─[0;38:5:245m1394 /nix/store/xl4d17x0dcddqm28s12v57jg5a8dkfix-hyprpaper-0.8.5/bin/hyprpaper[0m
+                 │ ├─mako.service
+                 │ │ └─[0;38:5:245m1488 /nix/store/c8ydy3mwj8s5vgc874a9y6fhfdbb80b5-mako-1.11.0/bin/mako[0m
+                 │ ├─waybar.service
+                 │ │ └─[0;38:5:245m1396 /nix/store/rykn4bxi9s2v2mzkymliw6v1yszbbspk-waybar-0.16.0/bin/waybar[0m
+                 │ └─xdg-desktop-portal-gtk.service
+                 │   └─[0;38:5:245m1465 /nix/store/ja6y2nmiyinxij0gj00v2adfaba1ipid-xdg-desktop-portal-gtk-1.15.3/libexec/xdg-desktop-portal-gtk[0m
+                 ├─background.slice
+                 │ └─kunifiedpush-distributor.service
+                 │   └─[0;38:5:245m1395 /nix/store/s7lhg6j23j0xa4k7f3c7km9rr1fr5dyk-kunifiedpush-26.08.3/bin/kunifiedpush-distributor[0m
+                 ├─init.scope
+                 │ ├─[0;38:5:245m1278 /run/current-system/systemd/lib/systemd/systemd --user --deserialize=49[0m
+                 │ └─[0;38:5:245m1280 "(sd-pam)"[0m
+                 ├─kitty-17970-0.scope
+                 │ ├─[0;38:5:245m17979 /run/current-system/sw/bin/bash[0m
+                 │ ├─[0;38:5:245m21399 systemctl status[0m
+                 │ └─[0;38:5:245m21400 less[0m
+                 └─session.slice
+                   ├─at-spi-dbus-bus.service
+                   │ ├─[0;38:5:245m1426 /nix/store/jaymx8pwijfnms99ny7qaglbr3grjhnz-at-spi2-core-2.62.1/libexec/at-spi-bus-launcher[0m
+                   │ ├─[0;38:5:245m1432 dbus-broker-launch --config-file=/nix/store/jaymx8pwijfnms99ny7qaglbr3grjhnz-at-spi2-core-2.62.1/share/defaults/at-spi2/accessibility.conf --scope user[0m
+                   │ └─[0;38:5:245m1433 dbus-broker --log 10 --controller 9 --machine-id 996fb2b8379e4fd7ad33e4deedf70cec --max-bytes 100000000000000 --max-fds 6400000 --max-matches 5000000000[0m
+                   ├─dbus-broker.service
+                   │ ├─[0;38:5:245m1299 /nix/store/j2z1glsqq0nb19hqlf50j36b3ndzq1zj-dbus-broker-37/bin/dbus-broker-launch --scope user[0m
+                   │ └─[0;38:5:245m1300 dbus-broker --log 11 --controller 10 --machine-id 996fb2b8379e4fd7ad33e4deedf70cec --max-bytes 100000000000000 --max-fds 25000000000000 --max-matches 5000000000[0m
+                   ├─hyprpolkitagent.service
+                   │ └─[0;38:5:245m1390 /nix/store/mzb0f5cmb80vkcg79crp4imwyipyd7gh-hyprpolkitagent-0.2.0/libexec/hyprpolkitagent[0m
+                   ├─pipewire-pulse.service
+                   │ └─[0;38:5:245m1542 /nix/store/qldfad58fzh5k560r4fql9x1iqcynzav-pipewire-1.6.11/bin/pipewire-pulse[0m
+                   ├─pipewire.service
+                   │ └─[0;38:5:245m1498 /nix/store/qldfad58fzh5k560r4fql9x1iqcynzav-pipewire-1.6.11/bin/pipewire[0m
+                   ├─wireplumber.service
+                   │ └─[0;38:5:245m1499 /nix/store/kaxdkpmsgxq191lwblqwka20nrbpbyna-wireplumber-0.5.19/bin/wireplumber[0m
+                   ├─xdg-desktop-portal-hyprland.service
+                   │ └─[0;38:5:245m1518 /nix/store/jvavw123srqmfad95q4k18f9bxig2gi4-xdg-desktop-portal-hyprland-1.5.0/libexec/xdg-desktop-portal-hyprland[0m
+                   ├─xdg-desktop-portal.service
+                   │ └─[0;38:5:245m1441 /nix/store/7jlqi7iakyp6m1xlq1phdj0w1fhmwbh1-xdg-desktop-portal-1.22.1/libexec/xdg-desktop-portal[0m
+                   ├─xdg-document-portal.service
+                   │ ├─[0;38:5:245m1454 /nix/store/7jlqi7iakyp6m1xlq1phdj0w1fhmwbh1-xdg-desktop-portal-1.22.1/libexec/xdg-document-portal[0m
+                   │ └─[0;38:5:245m1460 /nix/store/dacm6ikv1rl2c4fajhh80229gqpbylcg-fuse-3.18.2-bin/bin/fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/1000/doc[0m
+                   └─xdg-permission-store.service
+                     └─[0;38:5:245m1449 /nix/store/7jlqi7iakyp6m1xlq1phdj0w1fhmwbh1-xdg-desktop-portal-1.22.1/libexec/xdg-permission-store[0m

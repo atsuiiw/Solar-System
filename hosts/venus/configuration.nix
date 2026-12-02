@@ -72,7 +72,6 @@
     neovim
     wget
     htop
-    swaynotificationcenter
     gcc
     yazi
     imv
@@ -84,6 +83,7 @@
     protonplus
     claude-code
     usbutils
+    libnotify
   ];
 
   # Keeps defaults compatible with existing data. This is not the installed

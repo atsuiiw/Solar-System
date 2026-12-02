@@ -1,0 +1,315 @@
+/* SwayNotificationCenter: same monotone dark blue as waybar/rofi/wlogout.
+   Colours:
+     bg      #141a24 (rgba 20,26,36)   bg-alt  #1b222e
+     border  #2e3f52                   fg      #88a9c9
+     bright  #ecf0f1                   accent  #5e81ac
+     dim     #6b7d91                   red     #bf616a  (critical only) */
+
+* {
+    font-family: "Noto Sans", "Noto Color Emoji", sans-serif;
+    font-size: 13px;
+}
+
+/* ---------- Popup notifications ---------- */
+
+.floating-notifications,
+.floating-notifications.background {
+    background: transparent;
+}
+
+.notification-row {
+    outline: none;
+    background: transparent;
+}
+
+.notification-row:focus,
+.notification-row:hover {
+    background: transparent;
+}
+
+.notification-background {
+    padding: 6px 8px;
+    background: transparent;
+}
+
+.notification {
+    background: rgba(20, 26, 36, 0.92);
+    color: #88a9c9;
+    border: 1px solid rgba(46, 63, 82, 0.8);
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    padding: 0;
+}
+
+.notification.critical {
+    border-color: #bf616a;
+    background: rgba(38, 24, 30, 0.95);
+}
+
+.notification.low {
+    opacity: 0.85;
+}
+
+.notification-default-action,
+.notification-action {
+    background: transparent;
+    color: #88a9c9;
+    border: none;
+    border-radius: 14px;
+    padding: 4px;
+    transition: background 0.2s ease;
+}
+
+.notification-default-action:hover,
+.notification-action:hover {
+    background: rgba(94, 129, 172, 0.15);
+}
+
+/* Row of action buttons under the body */
+.notification-action {
+    margin: 4px;
+    border-radius: 10px;
+    background: #1b222e;
+    border: 1px solid rgba(46, 63, 82, 0.6);
+}
+
+.notification-action:hover {
+    background: rgba(94, 129, 172, 0.9);
+    color: #ecf0f1;
+}
+
+.notification-content {
+    padding: 8px;
+}
+
+.summary {
+    color: #ecf0f1;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.time {
+    color: #6b7d91;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 24px;
+}
+
+.body {
+    color: #88a9c9;
+    font-weight: 500;
+}
+
+.image,
+.body-image {
+    border-radius: 10px;
+}
+
+.app-icon {
+    -gtk-icon-size: 20px;
+}
+
+.close-button {
+    background: #1b222e;
+    color: #88a9c9;
+    border: 1px solid rgba(46, 63, 82, 0.6);
+    border-radius: 100%;
+    min-width: 22px;
+    min-height: 22px;
+    margin: 8px;
+    padding: 0;
+    transition: all 0.2s ease;
+}
+
+.close-button:hover {
+    background: rgba(191, 97, 106, 0.5);
+    color: #ecf0f1;
+}
+
+/* Inline reply box */
+.inline-reply-entry {
+    background: #1b222e;
+    color: #ecf0f1;
+    border: 1px solid #2e3f52;
+    border-radius: 10px;
+}
+
+.inline-reply-button {
+    background: #5e81ac;
+    color: #0f1620;
+    border-radius: 10px;
+}
+
+/* Progress bar (e.g. volume/brightness OSD-style notifications) */
+progressbar trough {
+    background: #1b222e;
+    border-radius: 6px;
+    min-height: 6px;
+}
+
+progressbar progress {
+    background: #5e81ac;
+    border-radius: 6px;
+    min-height: 6px;
+}
+
+/* Grouped notifications in the control center */
+.notification-group-headers {
+    color: #ecf0f1;
+    font-weight: 800;
+}
+
+.notification-group-icon {
+    color: #88a9c9;
+}
+
+.notification-group-collapse-button,
+.notification-group-close-all-button {
+    background: #1b222e;
+    color: #88a9c9;
+    border: 1px solid rgba(46, 63, 82, 0.6);
+    border-radius: 10px;
+}
+
+.notification-group-collapse-button:hover,
+.notification-group-close-all-button:hover {
+    background: rgba(94, 129, 172, 0.25);
+}
+
+/* ---------- Control center (side panel) ---------- */
+
+.blank-window {
+    background: transparent;
+}
+
+.control-center {
+    background: rgba(20, 26, 36, 0.92);
+    color: #88a9c9;
+    border: 1px solid rgba(46, 63, 82, 0.8);
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    padding: 6px;
+}
+
+.control-center-list,
+.control-center-list-placeholder {
+    background: transparent;
+    color: #45586e;
+}
+
+.control-center .notification {
+    box-shadow: none;
+    background: #1b222e;
+}
+
+/* Title widget: "Notifications   [Clear]" */
+.widget-title {
+    color: #ecf0f1;
+    font-size: 16px;
+    font-weight: 800;
+    margin: 8px 10px;
+}
+
+.widget-title > button {
+    background: #1b222e;
+    color: #88a9c9;
+    border: 1px solid rgba(46, 63, 82, 0.6);
+    border-radius: 10px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.widget-title > button:hover {
+    background: rgba(191, 97, 106, 0.5);
+    color: #ecf0f1;
+}
+
+/* Do-not-disturb toggle */
+.widget-dnd {
+    color: #88a9c9;
+    font-weight: 700;
+    margin: 4px 10px 8px;
+}
+
+.widget-dnd > switch {
+    background: #1b222e;
+    border: 1px solid rgba(46, 63, 82, 0.6);
+    border-radius: 12px;
+}
+
+.widget-dnd > switch:checked {
+    background: #5e81ac;
+}
+
+.widget-dnd > switch slider {
+    background: #88a9c9;
+    border-radius: 10px;
+}
+
+.widget-dnd > switch:checked slider {
+    background: #ecf0f1;
+}
+
+/* Media player */
+.widget-mpris {
+    margin: 4px 6px;
+}
+
+.widget-mpris-player {
+    background: #1b222e;
+    border: 1px solid rgba(46, 63, 82, 0.6);
+    border-radius: 14px;
+    padding: 8px;
+}
+
+.widget-mpris-title {
+    color: #ecf0f1;
+    font-weight: 800;
+}
+
+.widget-mpris-subtitle {
+    color: #6b7d91;
+}
+
+.widget-mpris-album-art {
+    border-radius: 10px;
+}
+
+.widget-mpris button {
+    background: transparent;
+    color: #88a9c9;
+    border-radius: 10px;
+}
+
+.widget-mpris button:hover {
+    background: rgba(94, 129, 172, 0.25);
+}
+
+/* Volume slider */
+.widget-volume {
+    background: #1b222e;
+    border: 1px solid rgba(46, 63, 82, 0.6);
+    border-radius: 14px;
+    margin: 4px 6px;
+    padding: 6px 10px;
+}
+
+scale trough {
+    background: #141a24;
+    border-radius: 6px;
+    min-height: 6px;
+}
+
+scale highlight {
+    background: #5e81ac;
+    border-radius: 6px;
+}
+
+scale slider {
+    background: #88a9c9;
+    border-radius: 100%;
+    min-width: 12px;
+    min-height: 12px;
+}

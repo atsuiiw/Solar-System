@@ -34,7 +34,60 @@
     systemd.enable = true;
   };
 
-  services.mako.enable = true; # notifications
+  # Notifications + control center. systemd starts it; style in swaync/style.css.
+  # Toggle the panel with: swaync-client -t
+  services.swaync = {
+    enable = true;
+    style = ./swaync/style.css;
+    settings = {
+      positionX = "right";
+      positionY = "top";
+      layer = "overlay";
+      cssPriority = "user";
+
+      # Popups
+      notification-window-width = 380;
+      notification-icon-size = 48;
+      notification-body-image-height = 100;
+      notification-body-image-width = 200;
+      timeout = 6;
+      timeout-low = 4;
+      timeout-critical = 0; # stay until dismissed
+      fit-to-screen = false;
+      keyboard-shortcuts = true;
+      image-visibility = "when-available";
+      transition-time = 200;
+      hide-on-clear = false;
+      hide-on-action = true;
+
+      # Side panel
+      control-center-width = 400;
+      control-center-height = 600;
+      control-center-margin-top = 10;
+      control-center-margin-right = 10;
+      control-center-margin-bottom = 10;
+      control-center-margin-left = 10;
+
+      widgets = [
+        "title"
+        "dnd"
+        "mpris"
+        "notifications"
+      ];
+      widget-config = {
+        title = {
+          text = "Notifications";
+          clear-all-button = true;
+          button-text = "Clear";
+        };
+        dnd.text = "Do Not Disturb";
+        mpris = {
+          image-size = 64;
+          image-radius = 10;
+        };
+      };
+    };
+  };
 
   # Wallpaper, configured in hypr/hyprpaper.conf. systemd starts it, so don't
   # start it from hyprland.lua too.

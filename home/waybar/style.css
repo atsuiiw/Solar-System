@@ -31,6 +31,7 @@ tooltip label {
 #custom-mpris,
 #custom-connectivity-toggle,
 #custom-memory,
+#custom-notification,
 #network,
 #bluetooth,
 #battery,
@@ -185,4 +186,28 @@ menuitem:hover {
 #tray menu {
     background: #141a24;
     border-radius: 10px;
+}
+
+/* Notification bell (swaync): brighter when there are unread notifications,
+   dimmed while do-not-disturb is on */
+#custom-notification {
+    padding: 0 14px;
+    margin-right: 10px;
+    font-size: 15px;
+}
+
+#custom-notification:hover {
+    background: rgba(94, 129, 172, 0.25);
+}
+
+#custom-notification.notification,
+#custom-notification.inhibited-notification {
+    color: #ecf0f1;
+}
+
+#custom-notification.dnd-none,
+#custom-notification.dnd-notification,
+#custom-notification.dnd-inhibited-none,
+#custom-notification.dnd-inhibited-notification {
+    color: #6b7d91;
 }
