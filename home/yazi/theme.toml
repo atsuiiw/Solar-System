@@ -1,0 +1,178 @@
+#:schema https://yazi-rs.github.io/schemas/theme.json
+# Yazi theme: pastel pink + cyan on a dark plum background.
+# Loaded by home/yazi.nix. Anything not set here falls back to Yazi's dark preset.
+#
+# Palette
+#   bg       #1f1d2e    surface  #2a2840    overlay  #3b3856
+#   fg       #e8e3f0    dim      #6e6a86
+#   pink     #f5b8d4    rose     #ff8fc7    red      #ff7a9c
+#   cyan     #8ee6f0    teal     #5fd4e3
+#   lavender #c9b6f2    mint     #a8e6cf    peach    #ffd1a6
+
+[app]
+overall = { bg = "#1f1d2e" }
+
+[mgr]
+cwd = { fg = "#8ee6f0", bold = true }
+
+# Find
+find_keyword  = { fg = "#ff8fc7", bold = true, italic = true, underline = true }
+find_position = { fg = "#8ee6f0", bg = "reset", bold = true, italic = true }
+
+# Symlink
+symlink_target = { fg = "#c9b6f2", italic = true }
+
+# Marker (the bar on the left edge of a marked file)
+marker_copied   = { fg = "#a8e6cf", bg = "#a8e6cf" }
+marker_cut      = { fg = "#ff7a9c", bg = "#ff7a9c" }
+marker_marked   = { fg = "#8ee6f0", bg = "#8ee6f0" }
+marker_selected = { fg = "#f5b8d4", bg = "#f5b8d4" }
+marker_symbol   = "▎"
+
+# Count
+count_copied   = { fg = "#1f1d2e", bg = "#a8e6cf" }
+count_cut      = { fg = "#1f1d2e", bg = "#ff7a9c" }
+count_selected = { fg = "#1f1d2e", bg = "#f5b8d4" }
+
+# Border
+border_symbol = "│"
+border_style  = { fg = "#3b3856" }
+
+# Code preview highlighting (empty = Yazi's built-in)
+syntect_theme = ""
+
+[tabs]
+active   = { fg = "#1f1d2e", bg = "#f5b8d4", bold = true }
+inactive = { fg = "#f5b8d4", bg = "#2a2840" }
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+[mode]
+normal_main = { fg = "#1f1d2e", bg = "#f5b8d4", bold = true }
+normal_alt  = { fg = "#f5b8d4", bg = "#2a2840" }
+
+select_main = { fg = "#1f1d2e", bg = "#8ee6f0", bold = true }
+select_alt  = { fg = "#8ee6f0", bg = "#2a2840" }
+
+unset_main = { fg = "#1f1d2e", bg = "#c9b6f2", bold = true }
+unset_alt  = { fg = "#c9b6f2", bg = "#2a2840" }
+
+[indicator]
+parent  = { fg = "#1f1d2e", bg = "#c9b6f2" }
+current = { fg = "#1f1d2e", bg = "#f5b8d4", bold = true }
+preview = { fg = "#8ee6f0", underline = true }
+padding = { open = "▐", close = "▌" }
+
+[status]
+overall   = { fg = "#e8e3f0", bg = "#1f1d2e" }
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+# Permissions
+perm_sep   = { fg = "#6e6a86" }
+perm_type  = { fg = "#8ee6f0" }
+perm_read  = { fg = "#f5b8d4" }
+perm_write = { fg = "#ff8fc7" }
+perm_exec  = { fg = "#a8e6cf" }
+
+# Progress
+progress_label  = { fg = "#1f1d2e", bold = true }
+progress_normal = { fg = "#8ee6f0", bg = "#2a2840" }
+progress_error  = { fg = "#ff7a9c", bg = "#2a2840" }
+
+[which]
+border          = { fg = "#f5b8d4" }
+cols            = 3
+mask            = { bg = "#1f1d2e" }
+cand            = { fg = "#8ee6f0" }
+rest            = { fg = "#6e6a86" }
+desc            = { fg = "#f5b8d4" }
+separator       = "  "
+separator_style = { fg = "#6e6a86" }
+
+[confirm]
+border     = { fg = "#ff8fc7" }
+title      = { fg = "#ff8fc7", bold = true }
+body       = { fg = "#e8e3f0" }
+list       = { fg = "#8ee6f0" }
+btn_yes    = { fg = "#1f1d2e", bg = "#f5b8d4", bold = true }
+btn_no     = { fg = "#e8e3f0" }
+btn_labels = [ "  [Y]es  ", "  (N)o  " ]
+
+[spot]
+border   = { fg = "#8ee6f0" }
+title    = { fg = "#8ee6f0", bold = true }
+tbl_col  = { fg = "#f5b8d4" }
+tbl_cell = { fg = "#1f1d2e", bg = "#8ee6f0" }
+
+[notify]
+title_info  = { fg = "#8ee6f0", bold = true }
+title_warn  = { fg = "#ffd1a6", bold = true }
+title_error = { fg = "#ff7a9c", bold = true }
+icon_info  = ""
+icon_warn  = ""
+icon_error = ""
+
+[pick]
+border   = { fg = "#8ee6f0" }
+active   = { fg = "#ff8fc7", bold = true }
+inactive = { fg = "#e8e3f0" }
+
+[input]
+border   = { fg = "#f5b8d4" }
+title    = { fg = "#f5b8d4", bold = true }
+value    = { fg = "#e8e3f0" }
+selected = { fg = "#1f1d2e", bg = "#8ee6f0" }
+
+[cmp]
+border   = { fg = "#8ee6f0" }
+active   = { fg = "#1f1d2e", bg = "#f5b8d4" }
+inactive = { fg = "#e8e3f0" }
+icon_file    = ""
+icon_folder  = ""
+icon_command = ""
+
+[tasks]
+border  = { fg = "#8ee6f0" }
+title   = { fg = "#8ee6f0", bold = true }
+hovered = { fg = "#ff8fc7", bold = true }
+
+[help]
+border  = { fg = "#f5b8d4" }
+chord   = { fg = "#8ee6f0" }
+action  = { fg = "#e8e3f0" }
+hovered = { fg = "#1f1d2e", bg = "#f5b8d4", bold = true }
+
+[filetype]
+rules = [
+	# Image
+	{ mime = "**/image/*", fg = "#ffd1a6" },
+	# Media
+	{ mime = "**/{audio,video}/*", fg = "#c9b6f2" },
+	# Archive
+	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#ff8fc7" },
+	# Document
+	{ mime = "**/application/{pdf,doc,rtf}", fg = "#a8e6cf" },
+	# Virtual file system
+	{ mime = "vfs/{absent,stale}", fg = "#6e6a86" },
+	# Special file
+	{ url = "*", is = "orphan", fg = "#1f1d2e", bg = "#ff7a9c" },
+	{ url = "*", is = "exec", fg = "#a8e6cf" },
+	# Dummy file
+	{ url = "*", is = "dummy", fg = "#1f1d2e", bg = "#ff7a9c" },
+	{ url = "*/", is = "dummy", fg = "#1f1d2e", bg = "#ff7a9c" },
+	# Fallback: folders cyan, files light
+	{ url = "*/", fg = "#8ee6f0", bold = true },
+	{ url = "*", fg = "#e8e3f0" },
+]
+
+# Recolour the generic icons; per-language icons keep Yazi's defaults.
+[icon]
+prepend_conds = [
+	{ if = "orphan", text = "", fg = "#ff7a9c" },
+	{ if = "link", text = "", fg = "#c9b6f2" },
+	{ if = "dir & hovered", text = "", fg = "#1f1d2e" },
+	{ if = "dir", text = "", fg = "#8ee6f0" },
+	{ if = "exec", text = "", fg = "#a8e6cf" },
+	{ if = "!dir", text = "", fg = "#f5b8d4" },
+]

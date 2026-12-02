@@ -7,7 +7,10 @@ let
   };
 in
 {
-  imports = [ ./hyprland.nix ];
+  imports = [
+    ./hyprland.nix
+    ./yazi.nix
+  ];
 
   home.username = "atsuiiw";
   home.homeDirectory = "/home/atsuiiw";

@@ -71,9 +71,9 @@
     vim
     neovim
     wget
+    cava
     htop
     gcc
-    yazi
     imv
     spotify
     vlc
