@@ -59,6 +59,18 @@
   hardware.bluetooth.enable = true;
   services.blueman.enable = true;
 
+  # NTFS data partitions on sda (owned by atsuiiw; nofail so boot continues if missing)
+  fileSystems."/mnt/hobbies" = {
+    device = "/dev/disk/by-uuid/54D0595DD0594680"; # sda2
+    fsType = "ntfs3";
+    options = [ "uid=1000" "gid=100" "umask=022" "nofail" "x-systemd.device-timeout=5s" ];
+  };
+  fileSystems."/mnt/education" = {
+    device = "/dev/disk/by-uuid/34CC5C81CC5C3EF4"; # sda3
+    fsType = "ntfs3";
+    options = [ "uid=1000" "gid=100" "umask=022" "nofail" "x-systemd.device-timeout=5s" ];
+  };
+
   services.printing.enable = true;
   services.fstrim.enable = true; # SSD upkeep
 
@@ -71,6 +83,8 @@
     vim
     neovim
     wget
+    localsend
+    bitwarden-desktop
     cava
     htop
     gcc
@@ -84,6 +98,9 @@
     claude-code
     usbutils
     libnotify
+    discord
+    ffmpeg
+    obs-studio
   ];
 
   # Keeps defaults compatible with existing data. This is not the installed
