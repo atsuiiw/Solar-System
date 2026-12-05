@@ -4,7 +4,7 @@
 let
   # Login background. It must be a file inside this folder: flakes can't read
   # paths like ~/Pictures.
-  sddmTheme = ../hosts/venus/sddm-theme;
+  sddmTheme = ./sddm-theme;
   sddmWallpaper = sddmTheme + "/wallpaper.jpg";
 
   sddmMainQml = pkgs.replaceVars (sddmTheme + "/Main.qml") {
