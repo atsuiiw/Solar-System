@@ -8,7 +8,7 @@ dir="$(dirname "$(readlink -f "$0")")"
 # If the background can't be built, fall back to the plain wallpaper.
 if ! "$dir/background.sh"; then
     mkdir -p "$HOME/.cache/hyprlock"
-    ln -sf /home/atsuiiw/Pictures/wallpapers/wallhaven-xe7w23.jpg "$HOME/.cache/hyprlock/background.png"
+    ln -sf "$HOME"/Pictures/wallpapers/wallhaven-xe7w23.jpg "$HOME/.cache/hyprlock/background.png"
 fi
 
 exec hyprlock "$@"

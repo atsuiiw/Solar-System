@@ -7,9 +7,11 @@ let
   };
 in
 {
+  # Shared Home Manager modules from home/. Another user can import a
+  # different set.
   imports = [
-    ./hyprland.nix
-    ./yazi.nix
+    ../../home/hyprland.nix
+    ../../home/yazi.nix
   ];
 
   home.username = "atsuiiw";

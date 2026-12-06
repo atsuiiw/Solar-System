@@ -35,13 +35,8 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.config.allowUnfree = true; # NVIDIA, Spotify, Discord, ...
 
-  # User account. Set the password during install; it is not stored here.
-  users.users.atsuiiw = {
-    isNormalUser = true;
-    description = "atsuiiw";
-    extraGroups = [ "wheel" "networkmanager" ]; # wheel = sudo
-    packages = [ pkgs.kdePackages.kate ];
-  };
+  # User accounts live in users/<name>/system.nix; flake.nix picks which
+  # users each host gets.
 
   # Audio
   services.pulseaudio.enable = false; # PipeWire replaces it

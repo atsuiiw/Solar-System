@@ -16,7 +16,7 @@
 
 set -euo pipefail
 
-wall=/home/atsuiiw/Pictures/wallpapers/wallhaven-qzv6rd.jpg
+wall=$HOME/Pictures/wallpapers/wallhaven-qzv6rd.jpg
 width=2560
 height=1440
 
