@@ -9,6 +9,7 @@
   ];
 
   networking.hostName = "venus";
+  services.tailscale.enable = true;
 
   # NTFS data partitions on sda (owned by atsuiiw; nofail so boot continues if missing)
   fileSystems."/mnt/hobbies" = {
@@ -33,6 +34,7 @@
     discord
     ffmpeg
     obs-studio
+    prismlauncher
   ];
 
   # Keeps defaults compatible with existing data. This is not the installed
