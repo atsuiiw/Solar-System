@@ -1,9 +1,8 @@
-/* SwayNotificationCenter: same monotone dark blue as waybar/rofi/wlogout.
-   Colours:
-     bg      #141a24 (rgba 20,26,36)   bg-alt  #1b222e
-     border  #2e3f52                   fg      #88a9c9
-     bright  #ecf0f1                   accent  #5e81ac
-     dim     #6b7d91                   red     #bf616a  (critical only) */
+/* Colours come from the theme picked with switch-theme (see home/theme/). */
+@import url("../theme/current/colors.css");
+
+/* SwayNotificationCenter: same palette as waybar/rofi.
+   Colour names are defined in home/theme/palettes.nix. */
 
 * {
     font-family: "Noto Sans", "Noto Color Emoji", sans-serif;
@@ -33,17 +32,17 @@
 }
 
 .notification {
-    background: rgba(20, 26, 36, 0.92);
-    color: #88a9c9;
-    border: 1px solid rgba(46, 63, 82, 0.8);
+    background: alpha(@bg, 0.92);
+    color: @fg;
+    border: 1px solid alpha(@border, 0.8);
     border-radius: 14px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     padding: 0;
 }
 
 .notification.critical {
-    border-color: #bf616a;
-    background: rgba(38, 24, 30, 0.95);
+    border-color: @red;
+    background: alpha(mix(@bg, @red, 0.12), 0.95);
 }
 
 .notification.low {
@@ -53,7 +52,7 @@
 .notification-default-action,
 .notification-action {
     background: transparent;
-    color: #88a9c9;
+    color: @fg;
     border: none;
     border-radius: 14px;
     padding: 4px;
@@ -62,20 +61,20 @@
 
 .notification-default-action:hover,
 .notification-action:hover {
-    background: rgba(94, 129, 172, 0.15);
+    background: alpha(@accent, 0.15);
 }
 
 /* Row of action buttons under the body */
 .notification-action {
     margin: 4px;
     border-radius: 10px;
-    background: #1b222e;
-    border: 1px solid rgba(46, 63, 82, 0.6);
+    background: @bg_alt;
+    border: 1px solid alpha(@border, 0.6);
 }
 
 .notification-action:hover {
-    background: rgba(94, 129, 172, 0.9);
-    color: #ecf0f1;
+    background: alpha(@accent, 0.9);
+    color: @fg_bright;
 }
 
 .notification-content {
@@ -83,20 +82,20 @@
 }
 
 .summary {
-    color: #ecf0f1;
+    color: @fg_bright;
     font-weight: 800;
     font-size: 14px;
 }
 
 .time {
-    color: #6b7d91;
+    color: @fg_dim;
     font-size: 11px;
     font-weight: 600;
     margin-right: 24px;
 }
 
 .body {
-    color: #88a9c9;
+    color: @fg;
     font-weight: 500;
 }
 
@@ -110,9 +109,9 @@
 }
 
 .close-button {
-    background: #1b222e;
-    color: #88a9c9;
-    border: 1px solid rgba(46, 63, 82, 0.6);
+    background: @bg_alt;
+    color: @fg;
+    border: 1px solid alpha(@border, 0.6);
     border-radius: 100%;
     min-width: 22px;
     min-height: 22px;
@@ -122,58 +121,58 @@
 }
 
 .close-button:hover {
-    background: rgba(191, 97, 106, 0.5);
-    color: #ecf0f1;
+    background: alpha(@red, 0.5);
+    color: @fg_bright;
 }
 
 /* Inline reply box */
 .inline-reply-entry {
-    background: #1b222e;
-    color: #ecf0f1;
-    border: 1px solid #2e3f52;
+    background: @bg_alt;
+    color: @fg_bright;
+    border: 1px solid @border;
     border-radius: 10px;
 }
 
 .inline-reply-button {
-    background: #5e81ac;
-    color: #0f1620;
+    background: @accent;
+    color: @accent_fg;
     border-radius: 10px;
 }
 
 /* Progress bar (e.g. volume/brightness OSD-style notifications) */
 progressbar trough {
-    background: #1b222e;
+    background: @bg_alt;
     border-radius: 6px;
     min-height: 6px;
 }
 
 progressbar progress {
-    background: #5e81ac;
+    background: @accent;
     border-radius: 6px;
     min-height: 6px;
 }
 
 /* Grouped notifications in the control center */
 .notification-group-headers {
-    color: #ecf0f1;
+    color: @fg_bright;
     font-weight: 800;
 }
 
 .notification-group-icon {
-    color: #88a9c9;
+    color: @fg;
 }
 
 .notification-group-collapse-button,
 .notification-group-close-all-button {
-    background: #1b222e;
-    color: #88a9c9;
-    border: 1px solid rgba(46, 63, 82, 0.6);
+    background: @bg_alt;
+    color: @fg;
+    border: 1px solid alpha(@border, 0.6);
     border-radius: 10px;
 }
 
 .notification-group-collapse-button:hover,
 .notification-group-close-all-button:hover {
-    background: rgba(94, 129, 172, 0.25);
+    background: alpha(@accent, 0.25);
 }
 
 /* ---------- Control center (side panel) ---------- */
@@ -183,9 +182,9 @@ progressbar progress {
 }
 
 .control-center {
-    background: rgba(20, 26, 36, 0.92);
-    color: #88a9c9;
-    border: 1px solid rgba(46, 63, 82, 0.8);
+    background: alpha(@bg, 0.92);
+    color: @fg;
+    border: 1px solid alpha(@border, 0.8);
     border-radius: 16px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
     padding: 6px;
@@ -194,26 +193,26 @@ progressbar progress {
 .control-center-list,
 .control-center-list-placeholder {
     background: transparent;
-    color: #45586e;
+    color: @fg_muted;
 }
 
 .control-center .notification {
     box-shadow: none;
-    background: #1b222e;
+    background: @bg_alt;
 }
 
 /* Title widget: "Notifications   [Clear]" */
 .widget-title {
-    color: #ecf0f1;
+    color: @fg_bright;
     font-size: 16px;
     font-weight: 800;
     margin: 8px 10px;
 }
 
 .widget-title > button {
-    background: #1b222e;
-    color: #88a9c9;
-    border: 1px solid rgba(46, 63, 82, 0.6);
+    background: @bg_alt;
+    color: @fg;
+    border: 1px solid alpha(@border, 0.6);
     border-radius: 10px;
     padding: 4px 12px;
     font-size: 13px;
@@ -222,34 +221,34 @@ progressbar progress {
 }
 
 .widget-title > button:hover {
-    background: rgba(191, 97, 106, 0.5);
-    color: #ecf0f1;
+    background: alpha(@red, 0.5);
+    color: @fg_bright;
 }
 
 /* Do-not-disturb toggle */
 .widget-dnd {
-    color: #88a9c9;
+    color: @fg;
     font-weight: 700;
     margin: 4px 10px 8px;
 }
 
 .widget-dnd > switch {
-    background: #1b222e;
-    border: 1px solid rgba(46, 63, 82, 0.6);
+    background: @bg_alt;
+    border: 1px solid alpha(@border, 0.6);
     border-radius: 12px;
 }
 
 .widget-dnd > switch:checked {
-    background: #5e81ac;
+    background: @accent;
 }
 
 .widget-dnd > switch slider {
-    background: #88a9c9;
+    background: @fg;
     border-radius: 10px;
 }
 
 .widget-dnd > switch:checked slider {
-    background: #ecf0f1;
+    background: @fg_bright;
 }
 
 /* Media player */
@@ -258,19 +257,19 @@ progressbar progress {
 }
 
 .widget-mpris-player {
-    background: #1b222e;
-    border: 1px solid rgba(46, 63, 82, 0.6);
+    background: @bg_alt;
+    border: 1px solid alpha(@border, 0.6);
     border-radius: 14px;
     padding: 8px;
 }
 
 .widget-mpris-title {
-    color: #ecf0f1;
+    color: @fg_bright;
     font-weight: 800;
 }
 
 .widget-mpris-subtitle {
-    color: #6b7d91;
+    color: @fg_dim;
 }
 
 .widget-mpris-album-art {
@@ -279,36 +278,36 @@ progressbar progress {
 
 .widget-mpris button {
     background: transparent;
-    color: #88a9c9;
+    color: @fg;
     border-radius: 10px;
 }
 
 .widget-mpris button:hover {
-    background: rgba(94, 129, 172, 0.25);
+    background: alpha(@accent, 0.25);
 }
 
 /* Volume slider */
 .widget-volume {
-    background: #1b222e;
-    border: 1px solid rgba(46, 63, 82, 0.6);
+    background: @bg_alt;
+    border: 1px solid alpha(@border, 0.6);
     border-radius: 14px;
     margin: 4px 6px;
     padding: 6px 10px;
 }
 
 scale trough {
-    background: #141a24;
+    background: @bg;
     border-radius: 6px;
     min-height: 6px;
 }
 
 scale highlight {
-    background: #5e81ac;
+    background: @accent;
     border-radius: 6px;
 }
 
 scale slider {
-    background: #88a9c9;
+    background: @fg;
     border-radius: 100%;
     min-width: 12px;
     min-height: 12px;

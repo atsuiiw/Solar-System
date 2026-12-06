@@ -8,14 +8,11 @@ configuration {
     sidebar-mode:         false;
 }
 
-* {
-    bg:       #141a24e6;
-    bg-alt:   #1b222eff;
-    border:   #2e3f52ff;
-    fg:       #88a9c9ff;
-    fg-alt:   #ecf0f1ff;
-    selected: #5e81ac40;
+/* bg, bg-alt, border, fg, fg-alt and selected come from the theme picked
+   with switch-theme (see home/theme/). */
+@import "~/.config/theme/current/colors.rasi"
 
+* {
     background-color: transparent;
     text-color:        @fg;
     font:               "Noto Sans 11";

@@ -1,3 +1,6 @@
+/* Colours come from the theme picked with switch-theme (see home/theme/). */
+@import url("../theme/current/colors.css");
+
 * {
     border: none;
     border-radius: 0;
@@ -12,14 +15,14 @@ window#waybar {
 }
 
 tooltip {
-    background: #141a24;
-    border: 1px solid #2e3f52;
+    background: @bg;
+    border: 1px solid @border;
     border-radius: 12px;
     padding: 6px;
 }
 
 tooltip label {
-    color: #88a9c9;
+    color: @fg;
 }
 
 /* Every module floats as its own rounded island, all the same monotone dark blue */
@@ -27,6 +30,7 @@ tooltip label {
 #window,
 #clock,
 #custom-wall,
+#custom-theme,
 #custom-power,
 #custom-mpris,
 #custom-connectivity-toggle,
@@ -39,12 +43,12 @@ tooltip label {
 #pulseaudio,
 #pulseaudio.microphone,
 #tray {
-    background: rgba(20, 26, 36, 0.85);
-    color: #88a9c9;
+    background: alpha(@bg, 0.85);
+    color: @fg;
     margin: 6px 4px;
     padding: 0 12px;
     border-radius: 14px;
-    border: 1px solid rgba(46, 63, 82, 0.6);
+    border: 1px solid alpha(@border, 0.6);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     transition: background 0.2s ease, color 0.2s ease;
 }
@@ -59,7 +63,7 @@ tooltip label {
     padding: 0 8px;
     margin: 4px 2px;
     min-width: 18px;
-    color: #45586e;
+    color: @fg_muted;
     background: transparent;
     border-radius: 10px;
     transition: all 0.2s ease;
@@ -68,56 +72,57 @@ tooltip label {
 #workspaces button.active,
 #workspaces button.focused,
 #workspaces button.urgent {
-    color: #0f1620;
-    background: #5e81ac;
+    color: @accent_fg;
+    background: @accent;
 }
 
 #workspaces button:hover {
-    background: rgba(94, 129, 172, 0.25);
-    color: #88a9c9;
+    background: alpha(@accent, 0.25);
+    color: @fg;
 }
 
-#custom-wall:hover {
-	background: rgba(20, 26, 36, 0.55);
+#custom-wall:hover,
+#custom-theme:hover {
+	background: alpha(@bg, 0.55);
 }
 
 /* Power button: centered glyph, functional red accent on hover */
 #custom-power {
     padding: 0 14px;
     font-size: 16px;
-    color: #bf616a;
+    color: @red;
     min-width: 20px;
 }
 
 #custom-power:hover {
-    background: rgba(191, 97, 106, 0.5);
-    color: #bf616a;
+    background: alpha(@red, 0.5);
+    color: @red;
 }
 
 /* Power menu popup (power_menu.xml) */
 menu {
 	transition-duration: 0.15s;
-    background: #141a24;
-    border: 1px solid #2e3f52;
+    background: @bg;
+    border: 1px solid @border;
     border-radius: 12px;
     padding: 6px;
 }
 
 menuitem {
 	transition-duration: 0.15s;
-    color: #88a9c9;
+    color: @fg;
     padding: 6px 16px;
     border-radius: 8px;
     min-width: 120px;
 }
 
 menuitem:hover {
-    background: rgba(94, 129, 172, 0.9);
-    color: #ecf0f1;
+    background: alpha(@accent, 0.9);
+    color: @fg_bright;
 }
 
 #delimiter1 {
-    background: #2e3f52;
+    background: @border;
     min-height: 1px;
     margin: 4px 2px;
 }
@@ -129,7 +134,7 @@ menuitem:hover {
 }
 
 #custom-connectivity-toggle:hover {
-    background: rgba(94, 129, 172, 0.25);
+    background: alpha(@accent, 0.25);
 }
 
 #group-connectivity > widget > #network,
@@ -141,15 +146,15 @@ menuitem:hover {
 
 /* Media player: green while actively playing, dim while paused */
 #custom-mpris.playing {
-    color: #a3be8c;
+    color: @green;
 }
 
 #custom-mpris.paused {
-    color: #6b7d91;
+    color: @fg_dim;
 }
 
 #custom-mpris:hover {
-    background: rgba(94, 129, 172, 0.25);
+    background: alpha(@accent, 0.25);
 }
 
 /* Center window title floats free, no pill */
@@ -157,7 +162,7 @@ menuitem:hover {
     background: transparent;
     border: none;
     box-shadow: none;
-    color: #5e81ac;
+    color: @accent;
     margin-left: 0;
     margin-right: 0;
 }
@@ -170,13 +175,13 @@ menuitem:hover {
    kept as the one deliberate exception to the monotone palette */
 #custom-memory.critical,
 #battery.critical {
-    color: #bf616a;
-    background: rgba(191, 97, 106, 0.15);
+    color: @red;
+    background: alpha(@red, 0.15);
 }
 
 #custom-memory.warning,
 #battery.warning {
-    color: #ab8a5e;
+    color: @yellow;
 }
 
 #tray {
@@ -184,7 +189,7 @@ menuitem:hover {
 }
 
 #tray menu {
-    background: #141a24;
+    background: @bg;
     border-radius: 10px;
 }
 
@@ -197,17 +202,17 @@ menuitem:hover {
 }
 
 #custom-notification:hover {
-    background: rgba(94, 129, 172, 0.25);
+    background: alpha(@accent, 0.25);
 }
 
 #custom-notification.notification,
 #custom-notification.inhibited-notification {
-    color: #ecf0f1;
+    color: @fg_bright;
 }
 
 #custom-notification.dnd-none,
 #custom-notification.dnd-notification,
 #custom-notification.dnd-inhibited-none,
 #custom-notification.dnd-inhibited-notification {
-    color: #6b7d91;
+    color: @fg_dim;
 }

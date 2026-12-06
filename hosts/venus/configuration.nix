@@ -35,6 +35,7 @@
     ffmpeg
     obs-studio
     prismlauncher
+    nodejs
   ];
 
   # Keeps defaults compatible with existing data. This is not the installed

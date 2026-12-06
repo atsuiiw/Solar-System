@@ -1,7 +1,17 @@
 # User side of the desktop: Hyprland config and desktop apps.
 # The system side is in modules/hyprland.nix.
 { pkgs, ... }:
+let
+  # Power menu (Super+M), a rofi list. See rofi/power-menu.sh.
+  power-menu = pkgs.writeShellApplication {
+    name = "power-menu";
+    text = builtins.readFile ./rofi/power-menu.sh;
+  };
+in
 {
+  # Switchable colours for waybar, swaync and rofi.
+  imports = [ ./theme ];
+
   wayland.windowManager.hyprland = {
     enable = true;
 
@@ -19,6 +29,7 @@
     hyprlauncher
     hyprsunset
     imagemagick # hyprlock music card: converts album art to PNG
+    power-menu
   ];
 
   # Terminal. Home Manager generates kitty.conf, so add ours to it.
@@ -114,49 +125,5 @@
       source = ./waybar;
       recursive = true; # link each file, not the whole folder
     };
-  };
-
-  # Power menu (Super+M)
-  programs.wlogout = {
-    enable = true;
-    style = ./wlogout/style.css;
-    layout = [
-      {
-        label = "lock";
-        text = "Lock";
-        keybind = "l";
-        action = "~/.config/hyprlock/scripts/lock.sh";
-      }
-      {
-        label = "logout";
-        text = "Logout";
-        keybind = "e";
-        action = "hyprctl dispatch 'hl.dsp.exit()'";
-      }
-      {
-        label = "suspend";
-        text = "Suspend";
-        keybind = "s";
-        action = "systemctl suspend";
-      }
-      {
-        label = "hibernate";
-        text = "Hibernate";
-        keybind = "h";
-        action = "systemctl hibernate";
-      }
-      {
-        label = "shutdown";
-        text = "Shutdown";
-        keybind = "u";
-        action = "systemctl poweroff";
-      }
-      {
-        label = "reboot";
-        text = "Reboot";
-        keybind = "r";
-        action = "systemctl reboot";
-      }
-    ];
   };
 }

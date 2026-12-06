@@ -50,7 +50,7 @@ flake.nix  (+ flake.lock pins nixpkgs and home-manager)
 | `home/hyprland.nix` | Loads the Hyprland config, links the dotfiles below, and sets up the terminal, bar, notifications and power menu |
 | `home/hyprland.lua` | Hyprland settings and keybinds |
 | `home/hypr/` | Wallpaper (hyprpaper), lock screen (hyprlock) and idle timers (hypridle) |
-| `home/waybar/`, `home/rofi/`, `home/kitty/`, `home/wlogout/` | Config and themes for each app. `waybar/config-gitlab.jsonc` is a spare layout |
+| `home/waybar/`, `home/rofi/`, `home/kitty/` | Config and themes for each app. `waybar/config-gitlab.jsonc` is a spare layout |
 | `modules/sddm-theme/` | Login screen theme and background (shared) |
 
 **Where should a setting go?** Boot, drivers, services and login go in

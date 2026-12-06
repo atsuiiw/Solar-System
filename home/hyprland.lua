@@ -279,7 +279,7 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + W", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("pgrep -x wlogout >/dev/null || wlogout -b 1 -c 0 -r 0 -L 720 -R 720 -T 400 -B 400"))
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("pgrep -x rofi >/dev/null && pkill -x rofi || power-menu"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
@@ -290,6 +290,9 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("~/.config/hyprlock/scripts/lock.sh")
 
 -- Notification Center
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
+
+-- Colour theme picker for waybar/swaync/rofi (home/theme/)
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("switch-theme"))
 
 
 -- Toggle a warm night-mode color temperature via hyprsunset
@@ -389,13 +392,6 @@ hl.layer_rule({
     match = { namespace = "^rofi$" },
 
     animation = "popin 90%",
-})
-
-hl.layer_rule({
-    name  = "wlogout-blur",
-    match = { namespace = "^wlogout$" },
-
-    blur = true,
 })
 
 -- Hyprland-run windowrule

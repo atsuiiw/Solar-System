@@ -9,6 +9,7 @@
     "modules-left": [
 	    // "custom/power",
         "custom/wall",
+        "custom/theme",
         "hyprland/workspaces"
     ],
     "modules-center": [
@@ -81,6 +82,14 @@
         "format": "⊳",
         "tooltip-format": "Click for next wallpaper",
         "on-click": "~/.config/waybar/scripts/next-wallpaper.sh"
+    },
+
+    // Colour theme for waybar/swaync/rofi (home/theme/).
+    "custom/theme": {
+        "format": "󰏘",
+        "tooltip-format": "Click: pick theme · Right-click: next theme",
+        "on-click": "switch-theme",
+        "on-click-right": "switch-theme next"
     },
 
     "custom/memory": {

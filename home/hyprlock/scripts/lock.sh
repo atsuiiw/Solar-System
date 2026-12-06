@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Lock the screen: build the blurred background if needed, then start hyprlock.
-# Used by Super+L, hypridle and the wlogout "Lock" button.
+# Used by Super+L, hypridle and the power menu (Super+M).
 
 pidof hyprlock >/dev/null && exit 0
 
