@@ -55,6 +55,11 @@
   services.printing.enable = true;
   services.fstrim.enable = true; # SSD upkeep; does nothing on a hard drive
 
+  programs.localsend = {
+    enable = true;
+    openFirewall = true;
+  };
+
   # Packages on every machine. Hosts add their own on top; NixOS merges the
   # lists.
   environment.systemPackages = with pkgs; [
@@ -62,7 +67,6 @@
     vim
     neovim
     wget
-    localsend
     bitwarden-desktop
     cava
     htop
