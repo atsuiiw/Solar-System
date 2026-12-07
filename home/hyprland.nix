@@ -114,6 +114,7 @@ in
   xdg.configFile = {
     "hypr/hyprpaper.conf".source = ./hypr/hyprpaper.conf;
     "hypr/hyprlock.conf".source = ./hypr/hyprlock.conf;
+    "hypr/hyprlock-1080p.conf".source = ./hypr/hyprlock-1080p.conf; # picked by lock.sh on 1080p screens
     "hyprlock/scripts" = {
       source = ./hyprlock/scripts; # used by hypr/hyprlock.conf
       recursive = true;
