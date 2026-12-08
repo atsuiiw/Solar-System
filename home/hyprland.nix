@@ -1,6 +1,6 @@
 # User side of the desktop: Hyprland config and desktop apps.
 # The system side is in modules/hyprland.nix.
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 let
   # Power menu (Super+M), a rofi list. See rofi/power-menu.sh.
   power-menu = pkgs.writeShellApplication {
@@ -44,6 +44,18 @@ in
   programs.waybar = {
     enable = true;
     systemd.enable = true;
+  };
+
+  # Automount USB drives, with a notification via swaync. Hyprland only:
+  # Plasma has its own device notifier. No tray icon (waybar has no tray).
+  services.udiskie = {
+    enable = true;
+    tray = "never";
+  };
+  systemd.user.services.udiskie = {
+    Unit.PartOf = lib.mkForce [ "hyprland-session.target" ];
+    Unit.After = lib.mkForce [ "hyprland-session.target" ];
+    Install.WantedBy = lib.mkForce [ "hyprland-session.target" ];
   };
 
   # Notifications + control center. systemd starts it; style in swaync/style.css.

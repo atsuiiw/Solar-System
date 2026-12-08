@@ -26,6 +26,18 @@ in
   systemd.packages = [ pkgs.hyprpolkitagent ]; # service started by hyprland.lua
   security.pam.services.hyprlock = { }; # lets hyprlock check your password
 
+  # Password store (Secret Service) for apps like Discord, browsers and git
+  # credential helpers. Unlocked at login: SDDM's PAM includes `login`, which
+  # this enables the keyring for. Seahorse (in the package list below) views
+  # and edits it; it's a plain package because programs.seahorse clashes with
+  # Plasma over the SSH password prompt.
+  services.gnome.gnome-keyring.enable = true;
+
+  # Removable drives and phones: udisks2 does the mounting (udiskie in
+  # home/hyprland.nix automounts), gvfs lets file managers browse them (MTP).
+  services.udisks2.enable = true;
+  services.gvfs.enable = true;
+
   # Graphical login screen, styled like hyprlock.
   services.displayManager.sddm = {
     enable = true;
@@ -70,6 +82,7 @@ in
     wofi
     nwg-look
     pamixer
+    seahorse # keyring manager
   ];
 
   fonts.packages = with pkgs; [

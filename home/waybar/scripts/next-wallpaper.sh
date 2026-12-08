@@ -17,4 +17,14 @@ for i in "${!wallpapers[@]}"; do
 done
 
 wallpaper="${wallpapers[$next_index]}"
-hyprctl hyprpaper wallpaper ", $wallpaper, cover"
+
+# Set it on each monitor by name: an empty monitor only changes the default,
+# which monitors with their own block in hyprpaper.conf (e.g. HDMI-A-1) ignore.
+mapfile -t monitors < <(hyprctl hyprpaper listactive 2>/dev/null | awk -F': ' 'NF>1 {print $1}' | sort -u)
+if [ ${#monitors[@]} -eq 0 ]; then
+    hyprctl hyprpaper wallpaper ", $wallpaper, cover"
+else
+    for m in "${monitors[@]}"; do
+        hyprctl hyprpaper wallpaper "$m, $wallpaper, cover"
+    done
+fi

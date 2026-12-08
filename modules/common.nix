@@ -35,6 +35,15 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.config.allowUnfree = true; # NVIDIA, Spotify, Discord, ...
 
+  # Weekly cleanup of old generations so /nix/store doesn't keep growing.
+  # Generations from the last 14 days stay available to roll back to.
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+  nix.settings.auto-optimise-store = true; # hard-link identical files in the store
+
   # User accounts live in users/<name>/system.nix; flake.nix picks which
   # users each host gets.
 
@@ -75,6 +84,7 @@
     imv
     vlc
     kitty
+    zip
     rofi
     claude-code
     usbutils
