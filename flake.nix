@@ -1,5 +1,5 @@
 {
-  description = "NixOS configurations for venus and neptune";
+  description = "NixOS configurations for my setups";
 
   # Dependencies. Exact versions are recorded in flake.lock.
   inputs = {
@@ -45,6 +45,7 @@
       nixosConfigurations = {
         venus = mkHost "venus" [ "atsuiiw" ]; # desktop PC
         neptune = mkHost "neptune" [ "atsuiiw" ]; # old laptop
+        saturn = mkHost "saturn" [ "atsuiiw" ]; # minecraft server
       };
     };
 }
