@@ -43,6 +43,7 @@
     obs-studio
     prismlauncher
     nodejs
+    openjdk25
   ];
 
   # Keeps defaults compatible with existing data. This is not the installed

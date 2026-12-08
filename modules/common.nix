@@ -64,6 +64,7 @@
   # lists.
   environment.systemPackages = with pkgs; [
     git
+    brightnessctl
     vim
     neovim
     wget
