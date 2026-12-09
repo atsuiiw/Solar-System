@@ -1,9 +1,11 @@
-# NixOS config for `venus` and `neptune`
+# NixOS config for `venus`, `neptune` and `saturn`
 
-NixOS 26.11 with flakes, Home Manager and Hyprland, for two machines:
+NixOS 26.11 with flakes, Home Manager and Hyprland, for three machines:
 
 - `venus`: desktop PC with an NVIDIA RTX 2060, plus games and heavier apps
 - `neptune`: older laptop with only the shared setup and laptop power management
+- `saturn`: HP Victus 16 laptop (Intel + NVIDIA hybrid graphics) used as a home
+  server: Minecraft, Tailscale, SSH and AdGuard Home (DNS ad-blocking)
 
 > **Before wiping the disk:** copy this whole folder and your personal files to
 > a different disk, such as a USB drive. Check that you can open the copies.
@@ -12,11 +14,11 @@ NixOS 26.11 with flakes, Home Manager and Hyprland, for two machines:
 
 ```
 flake.nix  (+ flake.lock pins nixpkgs and home-manager)
-└─ nixosConfigurations.<host>   (venus, neptune; each built by mkHost)
+└─ nixosConfigurations.<host>   (venus, neptune, saturn; each built by mkHost)
    ├─ hosts/<host>/configuration.nix
    │  ├─ hardware-configuration.nix
    │  ├─ modules/common.nix ── modules/hyprland.nix
-   │  └─ modules/nvidia.nix   (venus only)
+   │  └─ modules/nvidia.nix   (venus, saturn)
    └─ for each user the host lists (e.g. atsuiiw):
       ├─ users/<user>/system.nix   (the account)
       └─ users/<user>/home.nix     (Home Manager, via its NixOS module)
@@ -42,10 +44,15 @@ flake.nix  (+ flake.lock pins nixpkgs and home-manager)
 | `modules/common.nix` | Shared by every host: boot, network, region, audio, bluetooth and base packages |
 | `hosts/venus/configuration.nix` | Venus only: hostname, NVIDIA, NTFS drives, Steam and heavier apps |
 | `hosts/neptune/configuration.nix` | Neptune only: hostname, laptop power management (TLP) and its own extra apps |
+| `hosts/saturn/configuration.nix` | Saturn only: hostname, NVIDIA PRIME offload, Tailscale, SSH, ignoring lid close, the `awake` alias, and its apps (Java 25, Prism Launcher, Steam, ...) |
 | `hosts/<host>/hardware-configuration.nix` | Disks, kernel modules and platform. Generated on that machine. **Never copy it between hosts** |
 | `modules/hyprland.nix` | Installs Hyprland and Plasma; sets up the SDDM login screen, portals and fonts |
-| `modules/nvidia.nix` | NVIDIA driver |
-| `modules/pihole.nix` | saturn only: Pi-hole ad-blocking DNS with an encrypted Quad9 upstream (dnscrypt-proxy) and dashboard on :8080 |
+| `modules/nvidia.nix` | NVIDIA driver (venus and saturn) |
+| `modules/adguardhome.nix` | saturn only: AdGuard Home ad-blocking DNS with an encrypted Quad9 (DoH) upstream and dashboard on :8080 |
+| `modules/caddy.nix` | saturn only: Caddy reverse proxy on :80, giving services names like `http://adguard.lan` |
+| `modules/homepage.nix` | saturn only: Homepage start page at `http://home.lan`, linking the services with status and system stats |
+| `modules/uptime-kuma.nix` | saturn only: Uptime Kuma at `http://status.lan`, checks the services and sends alerts when one goes down |
+| `modules/paperless.nix` | saturn only: Paperless-ngx document manager (OCR in Thai + English, PostgreSQL, daily export) at `http://paperless.lan` |
 | `users/<user>/system.nix` | That user's account: groups (`wheel` = sudo) and per-user system packages |
 | `users/<user>/home.nix` | That user's apps and settings; imports whichever shared `home/*.nix` modules they want |
 | `home/hyprland.nix` | Loads the Hyprland config, links the dotfiles below, and sets up the terminal, bar, notifications and power menu |
@@ -76,7 +83,7 @@ drives are writable only by uid 1000.
 
 ## Install
 
-Replace `<host>` below with `venus` or `neptune`.
+Replace `<host>` below with `venus`, `neptune` or `saturn`.
 
 Before you start:
 
@@ -136,7 +143,7 @@ Log in. A terminal opens automatically; press Super+Enter for another. Check the
 Hyprland config:
 
 ```sh
-nvidia-smi             # venus only
+nvidia-smi             # venus and saturn
 hyprctl configerrors
 ```
 
@@ -162,6 +169,27 @@ hyprctl configerrors
 
 If the desktop doesn't start, press Ctrl+Alt+F2 to log in on a text console.
 
+### Saturn extras
+
+- **Remote access:** SSH and Tailscale are on, and closing the lid doesn't
+  suspend. Run `awake` to toggle a keep-awake lock that stops idle lock,
+  screen blanking and suspend (also works over SSH).
+- **NVIDIA:** the Intel GPU drives the screen; run `nvidia-offload <app>` to
+  use the RTX 3050.
+- **Dashboard:** `http://home.lan` links every service below, with status and
+  CPU/memory/disk stats. Add cards in `modules/homepage.nix`.
+- **Alerts:** Uptime Kuma at `http://status.lan` checks the services and
+  notifies you when one goes down. Monitors and notification channels are set
+  up in its web UI (not Nix). It can't report saturn itself being down.
+- **Ad-blocking DNS:** AdGuard Home answers DNS on port 53; the dashboard is at
+  `http://adguard.lan` (through Caddy), or `http://192.168.1.65:8080` directly. Point the router's DHCP DNS (and Tailscale's
+  global nameserver) at saturn to use it. Edit lists and rules in
+  `modules/adguardhome.nix`: changes made in the web UI are lost on restart.
+- **Documents:** Paperless-ngx is at `http://paperless.lan`. Create the admin
+  account once with `sudo paperless-manage createsuperuser`. Files dropped into
+  `/var/lib/paperless/consume` are imported automatically; a daily export for
+  backups goes to `/var/lib/paperless/export`.
+
 ## Daily use
 
 Run these from `~/nixos-config`:
@@ -170,7 +198,7 @@ Run these from `~/nixos-config`:
 |---|---|
 | Test until reboot, without making it the boot default | `sudo nixos-rebuild test --flake .` |
 | Apply and make it the boot default | `sudo nixos-rebuild switch --flake .` |
-| Check the other machine's config still builds | `nixos-rebuild build --flake .#neptune` (or `#venus`) |
+| Check the other machine's config still builds | `nixos-rebuild build --flake .#neptune` (or `#venus`, `#saturn`) |
 | Update packages within 26.11 | `nix flake update`, then run the switch command |
 | Go back one generation | `sudo nixos-rebuild switch --rollback` |
 

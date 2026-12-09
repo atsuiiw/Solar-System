@@ -7,14 +7,18 @@
     ./hardware-configuration.nix
     ../../modules/common.nix
     ../../modules/nvidia.nix
-    ../../modules/pihole.nix # network-wide DNS ad-blocking
+    ../../modules/adguardhome.nix # network-wide DNS ad-blocking
+    ../../modules/caddy.nix # reverse proxy: http://home.lan, adguard.lan, paperless.lan, status.lan
+    ../../modules/uptime-kuma.nix # down alerts
+    ../../modules/homepage.nix # start page for the services
+    ../../modules/paperless.nix # document scanning/OCR/search
   ];
 
   networking.hostName = "saturn";
   services.tailscale.enable = true;
 
-  # Wi-Fi power saving off: this machine serves DNS to the whole network, and
-  # power saving can drop or delay packets to other clients.
+  # Wi-Fi power saving off: this machine is a server, and power saving can
+  # drop or delay packets to SSH, Tailscale and Minecraft clients.
   networking.networkmanager.wifi.powersave = false;
 
   # Hybrid graphics: the Intel iGPU drives the screen, the NVIDIA GPU is used
