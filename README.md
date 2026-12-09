@@ -45,6 +45,7 @@ flake.nix  (+ flake.lock pins nixpkgs and home-manager)
 | `hosts/<host>/hardware-configuration.nix` | Disks, kernel modules and platform. Generated on that machine. **Never copy it between hosts** |
 | `modules/hyprland.nix` | Installs Hyprland and Plasma; sets up the SDDM login screen, portals and fonts |
 | `modules/nvidia.nix` | NVIDIA driver |
+| `modules/pihole.nix` | saturn only: Pi-hole ad-blocking DNS with an encrypted Quad9 upstream (dnscrypt-proxy) and dashboard on :8080 |
 | `users/<user>/system.nix` | That user's account: groups (`wheel` = sudo) and per-user system packages |
 | `users/<user>/home.nix` | That user's apps and settings; imports whichever shared `home/*.nix` modules they want |
 | `home/hyprland.nix` | Loads the Hyprland config, links the dotfiles below, and sets up the terminal, bar, notifications and power menu |

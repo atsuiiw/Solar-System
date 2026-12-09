@@ -7,10 +7,15 @@
     ./hardware-configuration.nix
     ../../modules/common.nix
     ../../modules/nvidia.nix
+    ../../modules/pihole.nix # network-wide DNS ad-blocking
   ];
 
   networking.hostName = "saturn";
   services.tailscale.enable = true;
+
+  # Wi-Fi power saving off: this machine serves DNS to the whole network, and
+  # power saving can drop or delay packets to other clients.
+  networking.networkmanager.wifi.powersave = false;
 
   # Hybrid graphics: the Intel iGPU drives the screen, the NVIDIA GPU is used
   # on demand (run apps with `nvidia-offload <app>`). Bus IDs from `lspci`.
@@ -33,6 +38,16 @@
 
   services.openssh.enable = true;
 
+  # `awake` toggles keep-awake: a user unit holding a logind idle+sleep
+  # inhibitor, so hypridle won't lock, blank the screen or suspend. Lasts until
+  # toggled off or logout; works over SSH too.
+  environment.shellAliases.awake = ''
+    if systemctl --user is-active --quiet keep-awake; then
+      systemctl --user stop keep-awake && echo "keep-awake: off"
+    else
+      systemd-run --user --quiet --unit=keep-awake systemd-inhibit --what=idle:sleep --who="Keep awake" --why="awake alias" sleep infinity && echo "keep-awake: on"
+    fi'';
+
   # Apps only this machine gets, on top of those in modules/common.nix
   environment.systemPackages = with pkgs; [
     spotify
@@ -43,6 +58,7 @@
     obs-studio
     prismlauncher
     nodejs
+    dig
     openjdk25
   ];
 
