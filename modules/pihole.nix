@@ -7,8 +7,15 @@
 #
 # Config is read-only at runtime (NixOS default misc.readOnly = true): change
 # lists, local names and allow/deny rules here, not in the web UI.
-{ lib, ... }:
+{ config, lib, ... }:
 {
+  # Lists are synced into Pi-hole by pihole-ftl-setup, which only runs when
+  # pihole-ftl starts. Restart it on rebuild whenever the lists change, or new
+  # lists would sit unused until the next reboot.
+  systemd.services.pihole-ftl.restartTriggers = [
+    (builtins.toJSON config.services.pihole-ftl.lists)
+  ];
+
   # Encrypted upstream. Queries leave the machine as DNSCrypt/DoH, so the ISP
   # can't read or alter them. Quad9 "filter" variants also block malware
   # domains; no ECS, so your subnet isn't forwarded to other servers.
