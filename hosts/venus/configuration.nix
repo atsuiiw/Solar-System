@@ -14,7 +14,6 @@
   # was losing frames sent to other Wi-Fi clients, breaking LocalSend with the
   # phone while traffic to the router still worked.
   networking.networkmanager.wifi.powersave = false;
-  services.tailscale.enable = true;
 
   # NTFS data partitions on sda (owned by atsuiiw; nofail so boot continues if missing)
   fileSystems."/mnt/hobbies" = {

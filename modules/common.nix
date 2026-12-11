@@ -63,6 +63,9 @@
 
   services.printing.enable = true;
   services.fstrim.enable = true; # SSD upkeep; does nothing on a hard drive
+  
+  # Tailscale
+  services.tailscale.enable = true;
 
   programs.localsend = {
     enable = true;

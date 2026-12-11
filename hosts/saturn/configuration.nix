@@ -15,7 +15,6 @@
   ];
 
   networking.hostName = "saturn";
-  services.tailscale.enable = true;
 
   # Wi-Fi power saving off: this machine is a server, and power saving can
   # drop or delay packets to SSH, Tailscale and Minecraft clients.

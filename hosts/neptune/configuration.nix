@@ -9,6 +9,15 @@
   ];
 
   networking.hostName = "neptune";
+  programs.steam.enable = true;
+
+  # 1TB SATA hard disk (sda) used as a storage disk, found by its label.
+  # nofail: boot still continues if the disk is missing or fails.
+  fileSystems."/mnt" = {
+    device = "/dev/disk/by-label/storage";
+    fsType = "ext4";
+    options = [ "nofail" ];
+  };
 
   # Laptop power management: better battery life and less heat.
   services.power-profiles-daemon.enable = false; # Plasma enables it; it conflicts with TLP
