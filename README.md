@@ -77,9 +77,9 @@ neptune's), generate its `hardware-configuration.nix` on that machine, add
 the name in both files. Drop `wheel` if they shouldn't have sudo, and trim the
 `home/` imports to what they want. Add `"<name>"` to the host's list in
 `flake.nix`, `git add` the folder, rebuild, then run `sudo passwd <name>`.
-Two things still assume one user: the login screen theme
-(`modules/sddm-theme/Main.qml`) always logs in as `atsuiiw`, and venus's NTFS
-drives are writable only by uid 1000.
+The login screen (`modules/sddm-theme/Main.qml`) lists every normal user in a
+picker at the bottom right. Venus's NTFS drives are still writable only by
+uid 1000.
 
 ## Install
 
