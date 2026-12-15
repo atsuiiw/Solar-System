@@ -14,16 +14,14 @@ choice=$(printf '%s\n' \
     "󰌾  Lock" \
     "󰍃  Logout" \
     "󰤄  Suspend" \
-    "󰒲  Hibernate" \
     "󰜉  Reboot" \
     "󰐥  Shutdown" \
-    | menu Power 6) || exit 0 # Escape
+    | menu Power 5) || exit 0 # Escape
 
 case "$choice" in
     *Lock)      exec "$HOME/.config/hyprlock/scripts/lock.sh" ;;
     *Logout)    confirm "Log out" || exit 0; exec hyprctl dispatch 'hl.dsp.exit()' ;;
     *Suspend)   exec systemctl suspend ;;
-    *Hibernate) exec systemctl hibernate ;;
     *Reboot)    confirm "Reboot" || exit 0; exec systemctl reboot ;;
     *Shutdown)  confirm "Shut down" || exit 0; exec systemctl poweroff ;;
 esac

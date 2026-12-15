@@ -35,6 +35,7 @@ tooltip label {
 #custom-mpris,
 #custom-connectivity-toggle,
 #custom-memory,
+#language,
 #custom-notification,
 #network,
 #bluetooth,
@@ -153,6 +154,7 @@ menuitem:hover {
     color: @fg_dim;
 }
 
+#language:hover,
 #custom-mpris:hover {
     background: alpha(@accent, 0.25);
 }

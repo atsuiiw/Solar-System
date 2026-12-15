@@ -7,6 +7,12 @@ let
     name = "power-menu";
     text = builtins.readFile ./rofi/power-menu.sh;
   };
+
+  # Function menu (Super+F), a rofi list. See rofi/function-menu.sh.
+  function-menu = pkgs.writeShellApplication {
+    name = "function-menu";
+    text = builtins.readFile ./rofi/function-menu.sh;
+  };
 in
 {
   # Switchable colours for waybar, swaync and rofi.
@@ -30,6 +36,7 @@ in
     hyprsunset
     imagemagick # hyprlock music card: converts album art to PNG
     power-menu
+    function-menu
   ];
 
   # Terminal. Home Manager generates kitty.conf, so add ours to it.
