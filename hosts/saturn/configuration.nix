@@ -53,12 +53,6 @@
 
   # Apps only this machine gets, on top of those in modules/common.nix
   environment.systemPackages = with pkgs; [
-    spotify
-    zed-editor
-    protonplus
-    discord
-    ffmpeg
-    obs-studio
     prismlauncher
     nodejs
     dig

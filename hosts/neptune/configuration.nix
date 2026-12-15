@@ -11,6 +11,9 @@
   networking.hostName = "neptune";
   programs.steam.enable = true;
 
+  # nouveau oopses on the MX250 (GP108M) at boot and then hangs power-off.
+  boot.blacklistedKernelModules = [ "nouveau" ];
+
   # 1TB SATA hard disk (sda) used as a storage disk, found by its label.
   # nofail: boot still continues if the disk is missing or fails.
   fileSystems."/mnt" = {
@@ -25,6 +28,9 @@
 
   # Apps only this machine gets, on top of those in modules/common.nix
   environment.systemPackages = with pkgs; [
+    prismlauncher
+    openjdk25
+    spotify
   ];
 
   # Set this to the NixOS release you install neptune with, then never change
