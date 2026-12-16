@@ -39,3 +39,8 @@ mv -Tf "$theme_dir/current.tmp" "$theme_dir/current"
 # rofi reads its style at launch, so only these need a nudge.
 systemctl --user reload waybar 2>/dev/null || true
 swaync-client -rs >/dev/null 2>&1 || true
+
+# eww compiles its SCSS (which imports the palette) at load; only if running.
+if command -v eww >/dev/null && eww ping >/dev/null 2>&1; then
+    eww reload >/dev/null 2>&1 || true
+fi

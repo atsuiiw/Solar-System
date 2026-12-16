@@ -1,7 +1,7 @@
-# Runtime-switchable colour theme for waybar, swaync and rofi.
+# Runtime-switchable colour theme for waybar, swaync, rofi and eww.
 #
 # Each palette in palettes.nix becomes ~/.config/theme/themes/<name>/ with a
-# GTK colors.css (@define-color) and a rofi colors.rasi. The apps' styles
+# GTK colors.css (@define-color), a rofi colors.rasi and an eww colors.scss. The apps' styles
 # import ~/.config/theme/current/, a symlink that Home Manager doesn't own:
 # `switch-theme` repoints it, so the choice survives rebuilds.
 { lib, pkgs, ... }:
@@ -24,9 +24,13 @@ let
     }
   '';
 
+  # SCSS variables for eww ($bg: #...;), imported by its eww.scss.
+  scssColors = p: lib.concatStrings (lib.mapAttrsToList (name: value: "$" + "${name}: ${value};\n") p);
+
   themeFiles = lib.concatMapAttrs (name: p: {
     "theme/themes/${name}/colors.css".text = gtkColors p;
     "theme/themes/${name}/colors.rasi".text = rasiColors p;
+    "theme/themes/${name}/colors.scss".text = scssColors p;
   }) palettes;
 
   switch-theme = pkgs.writeShellApplication {

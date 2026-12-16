@@ -29,6 +29,7 @@
   # Apps only this machine gets, on top of those in modules/common.nix
   environment.systemPackages = with pkgs; [
     prismlauncher
+    popsicle
     openjdk25
     spotify
   ];

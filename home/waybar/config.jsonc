@@ -17,7 +17,7 @@
         "clock"
     ],
     "modules-right": [
-        "group/connectivity",
+        "network#panel",
         "hyprland/language",
         "custom/memory",
         "custom/mpris",
@@ -114,25 +114,18 @@
         "on-scroll-up": "playerctl -a next",
         "on-scroll-down": "playerctl -a previous"
     },
-    "group/connectivity": {
-        "orientation": "inherit",
-        "drawer": {
-            "transition-duration": 300,
-            "children-class": "connectivity-child",
-            "transition-left-to-right": false,
-            "click-to-reveal": true
-        },
-        "modules": [
-            "custom/connectivity-toggle",
-            "network",
-            "bluetooth",
-            "pulseaudio",
-            "pulseaudio#microphone"
-        ]
-    },
-    "custom/connectivity-toggle": {
-        "format": "⋯",
-        "tooltip-format": "Click to toggle network / bluetooth / audio"
+    // Network status icon. Click: connectivity panel (eww, see home/eww/)
+    // with Wi-Fi, Bluetooth and volume controls.
+    "network#panel": {
+        "format-wifi": "{icon}",
+        "format-ethernet": "󰈀",
+        "format-linked": "󰈂",
+        "format-disconnected": "󰖪",
+        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\nClick: Wi-Fi, Bluetooth and audio",
+        "tooltip-format-ethernet": "{ifname} {ipaddr}/{cidr}\nClick: Wi-Fi, Bluetooth and audio",
+        "tooltip-format-disconnected": "Disconnected\nClick: Wi-Fi, Bluetooth and audio",
+        "on-click": "connectivity-panel"
     },
     "tray": {
         "icon-size": 18,
@@ -176,55 +169,5 @@
             "󰂂",
             "󰁹"
         ]
-    },
-    "pulseaudio": {
-        "format": "{icon} {volume}%",
-        "tooltip": false,
-        "format-muted": " Muted",
-        "on-click": "~/.config/waybar/scripts/audio-device.sh sink",
-        "on-click-right": "pamixer -t",
-        "on-scroll-up": "pamixer -i 5",
-        "on-scroll-down": "pamixer -d 5",
-        "scroll-step": 100,
-        "format-icons": {
-            "headphone": "",
-            "hands-free": "",
-            "headset": "",
-            "phone": "",
-            "portable": "",
-            "car": "",
-            "default": [
-                "",
-                "",
-                ""
-            ]
-        }
-    },
-    "pulseaudio#microphone": {
-        "format": "{format_source}",
-        "format-source": " {volume}%",
-        "format-source-muted": " Muted",
-        "on-click": "~/.config/waybar/scripts/audio-device.sh source",
-        "on-click-right": "pamixer --default-source -t",
-        "on-scroll-up": "pamixer --default-source -i 5",
-        "on-scroll-down": "pamixer --default-source -d 5",
-        "scroll-step": 5
-    },
-    "network": {
-        "format-wifi": "  {signalStrength}%",
-        "format-ethernet": "{ipaddr}/{cidr}",
-        "tooltip-format": "{essid} - {ifname} via {gwaddr}",
-        "format-linked": "{ifname} (No IP)",
-        "format-disconnected": "Disconnected ⚠",
-        "format-alt": "{ifname}:{essid} {ipaddr}/{cidr}"
-    },
-    "bluetooth": {
-        "format": " {status}",
-        "format-disabled": "", // an empty format will hide the module
-        "format-connected": " {num_connections}",
-        "tooltip-format": "{device_alias}",
-        "tooltip-format-connected": " {device_enumerate}",
-        "tooltip-format-enumerate-connected": "{device_alias}",
-        "on-click": "blueman-manager"
     }
 }

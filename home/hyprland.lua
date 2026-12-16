@@ -403,6 +403,24 @@ hl.layer_rule({
     animation = "popin 90%",
 })
 
+-- Connectivity panel (eww, opened from the waybar network icon): blur behind
+-- the card and pop in like rofi. Its invisible click-outside backdrop gets no
+-- animation.
+hl.layer_rule({
+    name  = "eww-connectivity",
+    match = { namespace = "^eww-connectivity$" },
+
+    blur         = true,
+    ignore_alpha = 0.3,
+    animation    = "popin 90%",
+})
+hl.layer_rule({
+    name  = "eww-backdrop",
+    match = { namespace = "^eww-backdrop$" },
+
+    no_anim = true,
+})
+
 -- Hyprland-run windowrule
 hl.window_rule({
     name  = "move-hyprland-run",

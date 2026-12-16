@@ -1,0 +1,147 @@
+// Connectivity panel style. home/hyprland.nix prepends an @import of the
+// current switch-theme palette ($bg, $accent, ...; see home/theme/palettes.nix)
+// and installs the result as ~/.config/eww/eww.scss.
+
+* {
+  all: unset;
+  font-family: "Noto Sans", "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.backdrop {
+  background-color: transparent;
+}
+
+tooltip {
+  background-color: $bg;
+  border: 1px solid $border;
+  border-radius: 12px;
+  padding: 6px;
+  color: $fg;
+}
+
+.panel {
+  min-width: 340px;
+  padding: 14px;
+  background-color: rgba($bg, 0.95);
+  border: 1px solid rgba($border, 0.6);
+  border-radius: 14px;
+  color: $fg;
+}
+
+// Wi-Fi / Bluetooth rows
+.row {
+  padding: 8px 10px;
+  background-color: $bg_alt;
+  border-radius: 12px;
+}
+
+.row-icon {
+  min-width: 24px;
+  font-size: 20px;
+}
+
+.row.on .row-icon {
+  color: $accent;
+}
+
+.row.off .row-icon,
+.row-detail {
+  color: $fg_dim;
+}
+
+.row-detail {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.row-name {
+  color: $fg_bright;
+}
+
+.switch {
+  min-width: 48px;
+  padding: 4px 0;
+  border-radius: 10px;
+  background-color: rgba($border, 0.8);
+  color: $fg;
+}
+
+.switch.on {
+  background-color: $accent;
+  color: $accent_fg;
+}
+
+.switch:hover {
+  background-color: rgba($accent, 0.6);
+  color: $fg_bright;
+}
+
+// Volume sliders
+.sliders {
+  padding: 8px 10px;
+  background-color: $bg_alt;
+  border-radius: 12px;
+}
+
+.slider-icon {
+  min-width: 24px;
+  font-size: 18px;
+  color: $accent;
+}
+
+.slider-icon:hover {
+  color: $fg_bright;
+}
+
+.slider-value {
+  min-width: 40px;
+  color: $fg;
+}
+
+.slider-row.muted {
+  .slider-icon,
+  .slider-value {
+    color: $red;
+  }
+
+  scale highlight {
+    background-color: $fg_muted;
+  }
+}
+
+scale trough {
+  min-height: 6px;
+  min-width: 160px;
+  margin: 0 6px;
+  border-radius: 6px;
+  background-color: rgba($border, 0.8);
+}
+
+scale highlight {
+  border-radius: 6px;
+  background-color: $accent;
+}
+
+scale slider {
+  min-width: 14px;
+  min-height: 14px;
+  margin: -4px 0;
+  border-radius: 50%;
+  background-color: $fg_bright;
+}
+
+// Buttons that open pickers / apps
+.action {
+  padding: 6px 0;
+  border-radius: 10px;
+  background-color: $bg_alt;
+  color: $fg;
+  font-size: 12px;
+}
+
+.action:hover {
+  background-color: rgba($accent, 0.25);
+  color: $fg_bright;
+}

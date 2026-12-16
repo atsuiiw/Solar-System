@@ -33,16 +33,12 @@ tooltip label {
 #custom-theme,
 #custom-power,
 #custom-mpris,
-#custom-connectivity-toggle,
 #custom-memory,
 #language,
 #custom-notification,
 #network,
-#bluetooth,
 #battery,
 #backlight,
-#pulseaudio,
-#pulseaudio.microphone,
 #tray {
     background: alpha(@bg, 0.85);
     color: @fg;
@@ -128,21 +124,18 @@ menuitem:hover {
     margin: 4px 2px;
 }
 
-/* Connectivity drawer toggle (network/bluetooth/audio group) */
-#custom-connectivity-toggle {
-    padding: 0 10px;
-    min-width: 14px;
+/* Network icon: opens the eww connectivity panel (home/eww/) */
+#network.panel {
+    padding: 0 14px 0 12px;
+    font-size: 16px;
 }
 
-#custom-connectivity-toggle:hover {
+#network.panel.disconnected {
+    color: @red;
+}
+
+#network.panel:hover {
     background: alpha(@accent, 0.25);
-}
-
-#group-connectivity > widget > #network,
-#group-connectivity > widget > #bluetooth,
-#group-connectivity > widget > #pulseaudio,
-#group-connectivity > widget > #pulseaudio.microphone {
-    margin-left: 2px;
 }
 
 /* Media player: green while actively playing, dim while paused */

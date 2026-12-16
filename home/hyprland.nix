@@ -1,6 +1,6 @@
 # User side of the desktop: Hyprland config and desktop apps.
 # The system side is in modules/hyprland.nix.
-{ pkgs, lib, ... }:
+{ pkgs, lib, config, ... }:
 let
   # Power menu (Super+M), a rofi list. See rofi/power-menu.sh.
   power-menu = pkgs.writeShellApplication {
@@ -12,6 +12,17 @@ let
   function-menu = pkgs.writeShellApplication {
     name = "function-menu";
     text = builtins.readFile ./rofi/function-menu.sh;
+  };
+
+  # Connectivity panel (waybar network icon), an eww popup. See eww/eww.yuck.
+  connectivity-panel = pkgs.writeShellApplication {
+    name = "connectivity-panel";
+    runtimeInputs = with pkgs; [
+      eww
+      gnugrep
+      coreutils
+    ];
+    text = builtins.readFile ./eww/connectivity-panel.sh;
   };
 in
 {
@@ -37,6 +48,8 @@ in
     imagemagick # hyprlock music card: converts album art to PNG
     power-menu
     function-menu
+    eww
+    connectivity-panel
   ];
 
   # Terminal. Home Manager generates kitty.conf, so add ours to it.
@@ -145,5 +158,24 @@ in
       source = ./waybar;
       recursive = true; # link each file, not the whole folder
     };
+
+    # eww connectivity panel. The style imports the switch-theme palette by
+    # absolute path, so eww.scss is built here from eww/panel.scss.
+    "eww/eww.yuck".source = ./eww/eww.yuck;
+    "eww/scripts" = {
+      source = ./eww/scripts;
+      recursive = true;
+    };
+    "eww/eww.scss".text = ''
+      @import "${config.xdg.configHome}/theme/current/colors";
+    '' + builtins.readFile ./eww/panel.scss;
+
+    # The panel's Wi-Fi button: pick networks with rofi (default is dmenu,
+    # which isn't installed).
+    "networkmanager-dmenu/config.ini".text = ''
+      [dmenu]
+      dmenu_command = rofi -dmenu -i
+      wifi_chars = ▂▄▆█
+    '';
   };
 }
