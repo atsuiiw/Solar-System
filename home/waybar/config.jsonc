@@ -114,6 +114,7 @@
         "on-scroll-up": "playerctl -a next",
         "on-scroll-down": "playerctl -a previous"
     },
+<<<<<<< HEAD
     // Network status icon. Click: connectivity panel (eww, see home/eww/)
     // with Wi-Fi, Bluetooth and volume controls.
     "network#panel": {
@@ -126,6 +127,37 @@
         "tooltip-format-ethernet": "{ifname} {ipaddr}/{cidr}\nClick: Wi-Fi, Bluetooth and audio",
         "tooltip-format-disconnected": "Disconnected\nClick: Wi-Fi, Bluetooth and audio",
         "on-click": "connectivity-panel"
+=======
+    "group/connectivity": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 300,
+            "children-class": "connectivity-child",
+            "transition-left-to-right": false,
+            "click-to-reveal": true
+        },
+        "modules": [
+            "custom/connectivity-toggle",
+            "custom/tailscale-toggle",
+            "network",
+            "bluetooth",
+            "pulseaudio",
+            "pulseaudio#microphone"
+        ]
+    },
+    "custom/tailscale-toggle": {
+        "format": "{}",
+        "return-type": "json",
+        "interval": 10,
+        "signal": 8,
+        "tooltip": true,
+        "exec": "~/.config/waybar/scripts/tailscale-toggle.sh status",
+        "on-click": "~/.config/waybar/scripts/tailscale-toggle.sh"
+    },
+    "custom/connectivity-toggle": {
+        "format": "⋯",
+        "tooltip-format": "Click to toggle network / bluetooth / audio"
+>>>>>>> e93cdb5 (venus)
     },
     "tray": {
         "icon-size": 18,
