@@ -171,11 +171,15 @@ in
     '' + builtins.readFile ./eww/panel.scss;
 
     # The panel's Wi-Fi button: pick networks with rofi (default is dmenu,
-    # which isn't installed).
+    # which isn't installed). compact drops the blank separator rows it
+    # otherwise puts between sections; format keeps the columns aligned
+    # (compact's default format doesn't pad them).
     "networkmanager-dmenu/config.ini".text = ''
       [dmenu]
       dmenu_command = rofi -dmenu -i
       wifi_chars = ▂▄▆█
+      compact = True
+      format = {name:<{max_len_name}s}  {sec:<{max_len_sec}s} {bars:>4}
     '';
   };
 }

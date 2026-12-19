@@ -28,7 +28,9 @@
     (box :orientation "v" :hexpand true :space-evenly false :valign "center"
       (label :class "row-name" :halign "start" :text name)
       (label :class "row-detail" :halign "start" :limit-width 22 :text detail))
-    (button :class "switch ${on ? 'on' : 'off'}" :valign "center" :onclick onclick
+    ; eww kills onclick commands after :timeout (200ms by default).
+    (button :class "switch ${on ? 'on' : 'off'}" :valign "center" :timeout "5s"
+      :onclick onclick
       (label :text {on ? "On" : "Off"}))))
 
 ; Mute button, slider and percentage.
@@ -46,13 +48,13 @@
       :name "Wi-Fi"
       :detail {wifi.on ? (wifi.ssid == "" ? "Not connected" : wifi.ssid) : "Off"}
       :on {wifi.on}
-      :onclick "nmcli radio wifi ${wifi.on ? 'off' : 'on'}")
+      :onclick "nmcli radio wifi ${wifi.on ? 'off' : 'on'}; eww update wifi=\"$(~/.config/eww/scripts/wifi.sh)\"")
     (toggle-row
       :icon {bt.on ? "󰂯" : "󰂲"}
       :name "Bluetooth"
       :detail {bt.on ? (bt.connected == 0 ? "No devices" : "${bt.connected} connected") : "Off"}
       :on {bt.on}
-      :onclick "bluetoothctl power ${bt.on ? 'off' : 'on'}")
+      :onclick "bluetoothctl power ${bt.on ? 'off' : 'on'}; eww update bt=\"$(~/.config/eww/scripts/bluetooth.sh)\"")
     (box :class "sliders" :orientation "v" :space-evenly false :spacing 6
       (slider-row
         :icon {vol.muted ? "󰖁" : "󰕾"}
@@ -66,19 +68,20 @@
         :muted {mic.muted}
         :onchange "wpctl set-volume -l 1 @DEFAULT_AUDIO_SOURCE@ {}%"
         :onmute "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"))
-    ; These open another app or rofi, so close the panel first.
+    ; These open another app or rofi, so close the panel first. setsid -f
+    ; detaches the app, since eww kills onclick commands after 200ms.
     (box :class "actions" :spacing 6
       (button :class "action" :tooltip "Audio output device"
-        :onclick "connectivity-panel close; ~/.config/waybar/scripts/audio-device.sh sink"
+        :onclick "connectivity-panel close; setsid -f ~/.config/waybar/scripts/audio-device.sh sink"
         "󰓃 Output")
       (button :class "action" :tooltip "Audio input device"
-        :onclick "connectivity-panel close; ~/.config/waybar/scripts/audio-device.sh source"
+        :onclick "connectivity-panel close; setsid -f ~/.config/waybar/scripts/audio-device.sh source"
         "󰍬 Input")
       (button :class "action" :tooltip "Wi-Fi networks"
-        :onclick "connectivity-panel close; networkmanager_dmenu"
+        :onclick "connectivity-panel close; setsid -f networkmanager_dmenu"
         "󰖩 Wi-Fi")
       (button :class "action" :tooltip "Bluetooth devices"
-        :onclick "connectivity-panel close; blueman-manager"
+        :onclick "connectivity-panel close; setsid -f blueman-manager"
         "󰂯 BT"))))
 
 (defwindow connectivity
